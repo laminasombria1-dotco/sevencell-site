@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven Cell | Assistência Técnica de Celulares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/logo-mini.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <a href="#inicio" class="logo"><img src="img/logo-mini.png" alt="Logo Seven Cell" class="logo-img"> SEVEN <b>CELL</b></a>
+    <nav class="nav" id="nav">
+      <a href="#vitrine">Vitrine</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Por que nós</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-outline">Orçamento</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- BANNER (topo) -->
+  <section class="banner" id="inicio">
+    <a href="https://wa.me/5598984944528" target="_blank" class="banner-frame">
+      <img src="img/banner.jpg" alt="Seven Cell - Assistência Técnica de Celulares · (98) 98494-4528 · @sevencell_slz">
+      <span class="banner-shine"></span>
+    </a>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text reveal">
+      <h1>Seu celular de volta<br><span>como novo.</span></h1>
+      <p>Conserto rápido, peças de qualidade e garantia real em São Luís.</p>
+      <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-primary btn-wpp"><img src="img/iconewpp-mini.png" alt=""> Falar no WhatsApp</a>
+    </div>
+
+    <div class="hero-art reveal">
+      <div class="logo-hero">
+        <span class="logo-ring"></span>
+        <img src="img/logo-grande.jpg" alt="Logo Seven Cell">
+      </div>
+    </div>
+    <div class="hero-ground"></div>
+  </section>
+  <!-- VITRINE / CARROSSEL -->
+  <section class="showcase" id="vitrine">
+    <h2 class="section-title reveal">Nossa <span>Vitrine</span></h2>
+    <div class="sc-stage" id="scStage">
+      <!--
+        MODELO PARA CELULAR (copie, cole aqui dentro e troque imagem, nome e preço).
+        Use de preferência foto do aparelho com fundo transparente (.png) ou fundo escuro.
+
+      <figure class="sc-card produto">
+        <img src="img/iphone13.png" alt="iPhone 13">
+        <figcaption>
+          <small>Seminovo · 128GB</small>
+          <h3>iPhone 13</h3>
+          <p>Bateria 90% · 3 meses de garantia</p>
+          <b class="preco">R$ 2.499</b>
+          <a class="btn btn-primary" href="https://wa.me/5598984944528?text=Tenho%20interesse%20no%20iPhone%2013" target="_blank">Quero este</a>
+        </figcaption>
+      </figure>
+      -->
+      <figure class="sc-card"><img src="img/Gemini_Generated_Image_cnla8xcnla8xcnla.jpg" alt="Mascote na loja Seven Cell" style="object-position:20% center"><figcaption><small>Seven Cell</small><h3>Nossa Loja</h3><p>Celulares, acessórios e assistência em um só lugar</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/Gemini_Generated_Image_x1kaktx1kaktx1ka.jpg" alt="Troca de tela" style="object-position:75% center"><figcaption><small>Serviço</small><h3>Troca de Tela</h3><p>Telas originais e premium, no mesmo dia</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/capinha.jpg" alt="Técnico na bancada" style="object-position:75% center"><figcaption><small>Laboratório</small><h3>Reparo em Placa</h3><p>Diagnóstico avançado com microscópio</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/Gemini_Generated_Image_czajttczajttczaj.jpg" alt="Acessórios na loja" style="object-position:center 55%"><figcaption><small>Loja</small><h3>Acessórios</h3><p>Capinhas, fones, carregadores e mais</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/bateria.jpg" alt="Delivery noturno" style="object-position:75% center"><figcaption><small>Delivery</small><h3>Buscamos seu Aparelho</h3><p>Coleta e entrega em São Luís</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/Gemini_Generated_Image_vm6tc6vm6tc6vm6t.jpg" alt="Atendimento pelo WhatsApp" style="object-position:75% center"><figcaption><small>Atendimento</small><h3>Orçamento pelo WhatsApp</h3><p>Resposta rápida, sem sair de casa</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/tela.jpg" alt="Mascote na frente da loja" style="object-position:center 45%"><figcaption><small>Seven Cell</small><h3>Venha nos Visitar</h3><p>Atendimento presencial com garantia</p></figcaption></figure>
+      <figure class="sc-card"><img src="img/sevencellmascote.jpeg" alt="Delivery Seven Cell" style="object-position:center 40%"><figcaption><small>Delivery</small><h3>Rápido e Seguro</h3><p>Seu pedido chegando com todo carinho</p></figcaption></figure>
+    </div>
+    <div class="sc-controls">
+      <button id="scPrev" aria-label="Anterior">‹</button>
+      <div class="sc-dots" id="scDots"></div>
+      <button id="scNext" aria-label="Próximo">›</button>
+    </div>
+    <div class="sc-progress"><span id="scBar"></span></div>
+  </section>
+
+  <!-- SERVIÇOS / DIFERENCIAIS -->
+  <section class="features" id="servicos">
+    <h2 class="section-title reveal">Vantagem <span>Seven</span></h2>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="icon">📱</div>
+        <h3>Troca de Tela</h3>
+        <p>Telas originais e premium para todas as marcas, instaladas no mesmo dia.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🔋</div>
+        <h3>Bateria e Conector</h3>
+        <p>Seu aparelho descarregando rápido ou sem carregar? Resolvemos.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">⚙️</div>
+        <h3>Reparo em Placa</h3>
+        <p>Diagnóstico técnico avançado para danos por água, quedas e curtos.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESSO / CONSTELAÇÃO -->
+
+  <section class="connect" id="diferenciais">
+    <canvas id="constellation"></canvas>
+    <div class="connect-text reveal" id="processo">
+      <small>DIAGNÓSTICO DO SEU APARELHO</small>
+      <h2>Ligamos cada ponto.<br>Do defeito à solução,<br>sem complicação.</h2>
+      <ol class="steps">
+        <li><b>01</b> Você chama no WhatsApp e descreve o problema.</li>
+        <li><b>02</b> Fazemos o diagnóstico e enviamos o orçamento.</li>
+        <li><b>03</b> Consertamos com garantia e você retira o aparelho.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <footer class="footer" id="contato">
+    <div class="contact-bar reveal">
+      <a href="https://wa.me/5598984944528" target="_blank" class="wpp-link"><img src="img/iconewpp-mini.png" alt="WhatsApp"> (98) 98494-4528</a>
+      <span class="sep"></span>
+      <a href="https://instagram.com/sevencell_slz" target="_blank">📸 @sevencell_slz</a>
+    </div>
+    <p>© <span id="year"></span> Seven Cell — Assistência Técnica de Celulares · São Luís/MA</p>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+  <a href="https://wa.me/5598984944528?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Seven%20Cell!" target="_blank" class="wpp-float" aria-label="Falar no WhatsApp">
+    <span class="wpp-tip">Fale conosco!</span>
+    <img src="img/iconewpp-mini.png" alt="WhatsApp">
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
