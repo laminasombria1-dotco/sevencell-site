@@ -16,18 +16,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;
     linear-gradient(0deg,transparent 49%,var(--pink) 50%,transparent 51%) 0 0/120px 120px;
   mask:radial-gradient(circle at 80% 20%,#000 0,transparent 60%)}
 
-/* Header */
-.header{position:fixed;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:1.2rem 6%;z-index:10;transition:.3s}
-.header.scrolled{background:rgba(5,5,7,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,31,143,.3)}
-.logo{font-family:'Russo One';font-style:italic;font-size:1.3rem;letter-spacing:1px}
-.logo b{color:var(--pink);text-shadow:var(--glow);font-weight:400}
-.logo-7{color:var(--pink);font-size:1.6rem;text-shadow:var(--glow)}
-.nav{display:flex;gap:2rem}
-.nav a{font-size:.9rem;color:var(--muted);position:relative;transition:.3s}
-.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--pink);box-shadow:var(--glow);transition:.3s}
-.nav a:hover{color:#fff}.nav a:hover::after{width:100%}
-
 /* Botões */
 .btn{display:inline-block;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:1px;
   border-radius:50px;transition:.3s;cursor:pointer}
@@ -36,7 +24,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;
 .btn-primary{padding:.9rem 2.2rem;background:linear-gradient(90deg,var(--pink2),var(--pink));box-shadow:var(--glow);font-size:.9rem}
 .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 20px var(--pink),0 0 50px rgba(255,31,143,.5)}
 
-.menu-toggle{display:none;background:none;border:0;cursor:pointer}
+.menu-toggle{display:block;position:relative;z-index:42;background:none;border:0;cursor:pointer}
+.menu-toggle.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 .menu-toggle span{display:block;width:26px;height:3px;margin:5px 0;background:var(--pink);border-radius:2px;transition:.3s}
 
 /* Hero */
@@ -108,17 +99,9 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
   .sep{display:none}
 }
 
-/* ===== BANNER NO TOPO ===== */
-.banner{padding:6.2rem 4% 0;position:relative}
-.banner-frame{position:relative;display:block;max-width:1400px;margin:0 auto;border-radius:20px;overflow:hidden;
-  border:1px solid rgba(255,31,143,.5);box-shadow:0 0 25px rgba(255,31,143,.45),0 0 70px rgba(255,31,143,.18);
-  animation:bannerIn 1.1s cubic-bezier(.2,.8,.2,1) both}
-.banner-frame img{display:block;width:100%;aspect-ratio:3584/1184;object-fit:cover;transition:transform .8s}
-.banner-frame:hover img{transform:scale(1.02)}
 .banner-shine{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);
   background-size:250% 100%;animation:shine 5s ease-in-out infinite}
-@keyframes bannerIn{from{opacity:0;transform:translateY(-30px) scale(.97)}}
 @keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
 
 .hero{padding-top:3rem;min-height:auto}
@@ -172,9 +155,7 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .sc-card.produto .btn{padding:.6rem 1.3rem;font-size:.75rem;margin-top:.4rem}
 
 @media(max-width:700px){
-  .banner{padding-top:5rem}
   .sc-card.produto figcaption{padding:.8rem .8rem .8rem 0}
-  .banner-frame{border-radius:12px}
   .sc-stage{--w:84vw}
   .sc-card figcaption{padding:1rem 1.1rem}
   .sc-card p{font-size:.8rem}
@@ -185,11 +166,6 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 }
 
 /* ===== LOGO ===== */
-.logo{display:flex;align-items:center;gap:.6rem}
-.logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;
-  border:2px solid rgba(255,31,143,.6);box-shadow:var(--glow);transition:.4s}
-.logo:hover .logo-img{transform:rotate(-10deg) scale(1.08)}
-
 .logo-hero{position:relative;width:min(400px,80%);aspect-ratio:1;animation:float 4s ease-in-out infinite}
 .logo-hero img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;
   mix-blend-mode:screen;
@@ -217,9 +193,154 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 @keyframes wppPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 
 @media(max-width:700px){
-  .logo-img{width:38px;height:38px}
   .wpp-float{width:58px;height:58px;right:16px;bottom:16px}
   .hero{grid-template-columns:1fr;text-align:center}
   .hero p{margin-left:auto;margin-right:auto}
   .logo-hero{margin:2rem auto 0;width:70%}
 }
+
+/* =====================================================
+   TEMA "BANNER": o visual da fachada em todo o site
+   ===================================================== */
+:root{--pink:#ff0a84;--pink2:#ff3fa6;--dark:#000;--card:#0b0508;
+  --cromo:linear-gradient(180deg,#fff 0%,#fff 45%,#b9b9c2 55%,#f2f2f6 100%);
+  --rosa3d:linear-gradient(180deg,#ff6cbb 0%,#ff0a84 55%,#c40062 100%);
+  --corte:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+section,footer{scroll-margin-top:70px}
+
+/* ===== Topo: marca no estilo da fachada ===== */
+.topo{position:relative;z-index:2;overflow:hidden;display:grid;place-items:center;
+  min-height:clamp(130px,17vw,220px);padding:1.2rem 9%;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,#2a0316 0,#000 75%);
+  border-bottom:3px solid var(--pink);box-shadow:0 0 25px var(--pink)}
+
+/* faixas grossas em ângulo nas pontas */
+.faixa{position:absolute;top:0;bottom:0;width:11%;pointer-events:none}
+.faixa::before,.faixa::after{content:"";position:absolute;inset:0}
+.faixa::before{background:var(--rosa3d);clip-path:polygon(0 0,38% 0,10% 50%,38% 100%,0 100%,0 66%,0 34%)}
+.faixa::after{background:repeating-linear-gradient(125deg,var(--pink) 0 16px,transparent 16px 28px);
+  clip-path:polygon(46% 0,100% 0,52% 22%,18% 50%,52% 78%,100% 100%,46% 100%,16% 50%)}
+.faixa-e{left:0}
+.faixa-d{right:0;transform:scaleX(-1)}
+
+/* linhas de luz com nós */
+.luz{position:absolute;height:4px;width:26%;background:linear-gradient(90deg,var(--pink),#fff 50%,var(--pink));
+  box-shadow:0 0 10px var(--pink),0 0 22px var(--pink);transform:skewX(-45deg)}
+.luz::after{content:"";position:absolute;right:-6px;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.luz-1{top:9%;left:13%}
+.luz-2{top:9%;right:13%}
+.luz-3{bottom:9%;left:13%}
+.luz-4{bottom:9%;right:13%}
+.luz-2::after,.luz-4::after{right:auto;left:-6px}
+
+.marca{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(.3rem,2vw,1.6rem);
+  animation:marcaIn 1s cubic-bezier(.2,.8,.2,1) both}
+.marca-logo{width:clamp(84px,13vw,170px);aspect-ratio:1;flex:none;animation:float 4s ease-in-out infinite}
+.marca-logo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.18);mix-blend-mode:screen;
+  -webkit-mask:radial-gradient(circle,#000 50%,transparent 68%);mask:radial-gradient(circle,#000 50%,transparent 68%)}
+.marca-texto{text-align:center}
+.marca-nome{font-family:'Russo One';font-style:italic;font-size:clamp(2rem,5.4vw,4.2rem);line-height:1;white-space:nowrap}
+.marca-nome span,.marca-nome b{display:inline-block;font-weight:400;padding:0 .08em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca-nome span{background-image:linear-gradient(180deg,#fff 0 46%,#a9a9b4 54%,#fff 90%);
+  filter:drop-shadow(0 2px 0 #8d8d99) drop-shadow(0 4px 0 #4a4a55) drop-shadow(0 7px 8px #000)}
+.marca-nome b{background-image:linear-gradient(180deg,#ff8ac9 0,#ff1f8f 46%,#d1006a 54%,#ff3fa6 95%);
+  filter:drop-shadow(0 2px 0 #a30051) drop-shadow(0 4px 0 #5c002e) drop-shadow(0 0 16px rgba(255,10,132,.8))}
+.marca-sub{display:flex;align-items:center;justify-content:center;gap:.8em;margin-top:.8em;
+  font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.55rem,1.2vw,.95rem);white-space:nowrap}
+.marca-sub::before,.marca-sub::after{content:"";width:2.4em;height:.3em;background:var(--pink);box-shadow:0 0 10px var(--pink);transform:skewX(-35deg)}
+.banner-shine{z-index:1}
+@keyframes marcaIn{from{opacity:0;transform:scale(.9)}}
+
+/* Menu abaixo do banner (gruda no topo ao rolar) */
+.header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem 6%;background:rgba(0,0,0,.94);border-bottom:2px solid var(--pink);box-shadow:0 4px 18px rgba(255,10,132,.45)}
+.header::before,.header::after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,8vw,130px);
+  background:repeating-linear-gradient(125deg,var(--pink) 0 14px,transparent 14px 24px);pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}
+.header::before{left:0}
+.header::after{right:0;transform:scaleX(-1)}
+.nav{position:fixed;top:0;right:-100%;height:100vh;height:100dvh;width:min(320px,75%);z-index:41;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:2rem;background:rgba(5,0,3,.97);border-left:3px solid var(--pink);
+  visibility:hidden;transition:right .4s,visibility .4s}
+.nav.open{right:0;visibility:visible;box-shadow:-8px 0 30px rgba(255,10,132,.5)}
+.nav a{font-family:'Russo One';font-style:italic;text-transform:uppercase;font-size:1.1rem;color:#fff;position:relative;transition:.3s}
+.nav a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:3px;background:var(--pink);box-shadow:var(--glow);transition:.3s}
+.nav a:hover{color:var(--pink2)}.nav a:hover::after{width:100%}
+.menu-toggle{display:block;background:none;border:0;cursor:pointer}
+.menu-toggle span{display:block;width:30px;height:4px;margin:5px 0;background:var(--pink);box-shadow:0 0 8px var(--pink);transform:skewX(-25deg);transition:.3s}
+
+/* Fundo: faixas nas laterais */
+body::before{opacity:.5;-webkit-mask:none;mask:none;
+  background:
+    repeating-linear-gradient(125deg,rgba(255,10,132,.35) 0 18px,transparent 18px 34px) left top/60px 100% no-repeat,
+    repeating-linear-gradient(55deg,rgba(255,10,132,.35) 0 18px,transparent 18px 34px) right top/60px 100% no-repeat}
+
+/* Títulos cromados */
+.hero h1,.section-title,.connect h2{background:var(--cromo);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-transform:uppercase;filter:drop-shadow(0 3px 0 rgba(0,0,0,.9))}
+.hero h1 span,.section-title span{background:var(--rosa3d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.section-title{display:flex;justify-content:center;align-items:center;gap:1rem;text-align:center}
+.section-title::before,.section-title::after{content:"";flex:0 1 160px;height:5px;background:var(--pink);box-shadow:0 0 12px var(--pink);transform:skewX(-35deg)}
+
+/* Botões em ângulo */
+.btn{border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn-primary{background:var(--rosa3d)}
+.btn-primary:hover{filter:brightness(1.15)}
+.btn-outline{border:0;background:var(--rosa3d);padding:.55rem 1.6rem}
+
+/* Linhas de luz com nós, como no banner */
+.hero{padding-top:3rem;min-height:auto}
+.hero-ground{height:3px;background:linear-gradient(90deg,transparent,var(--pink) 20%,#fff 50%,var(--pink) 80%,transparent);border:0}
+.features,.footer{position:relative}
+.features::before,.footer::before{content:"";position:absolute;top:0;left:6%;right:6%;height:12px;
+  background:
+    radial-gradient(circle,var(--pink) 5px,transparent 6px) 20% 50%/12px 12px no-repeat,
+    radial-gradient(circle,var(--pink) 5px,transparent 6px) 80% 50%/12px 12px no-repeat,
+    linear-gradient(var(--pink),var(--pink)) center/100% 2px no-repeat;
+  filter:drop-shadow(0 0 6px var(--pink))}
+
+/* Cartões, carrossel e contato */
+.card{border-radius:0;clip-path:var(--corte);border:2px solid var(--pink);background:linear-gradient(145deg,#1c0610,#000 60%)}
+.card:hover{box-shadow:inset 0 0 30px rgba(255,10,132,.45)}
+.card h3{font-family:'Russo One';font-weight:400;text-transform:uppercase}
+.icon{border-radius:0;clip-path:var(--corte);background:var(--rosa3d);border:0}
+.sc-card{border-radius:0;clip-path:var(--corte);border:2px solid rgba(255,10,132,.5)}
+.sc-card.active{border:3px solid var(--pink)}
+.showcase{padding-top:4rem}
+.sc-controls button{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:var(--rosa3d);border:0}
+.contact-bar{border:3px solid var(--pink);background:#000}
+
+@media(max-width:700px){
+  .header{justify-content:space-between;padding:.6rem 6%}
+  .header .btn-outline{display:inline-block;font-size:.75rem}
+  .header::before,.header::after{width:18px}
+  .menu-toggle{display:block;position:relative;z-index:42}
+  .nav{z-index:41}
+  .nav a{font-size:1.1rem}
+  .menu-toggle.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  .menu-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+  .section-title{font-size:1.4rem;gap:.7rem}
+  .section-title::before,.section-title::after{flex-basis:40px}
+  body::before{background-size:20px 100%,20px 100%}
+}
+
+@media(max-width:700px){
+  .topo{padding:1.6rem .5rem}
+  .faixa{width:9%}
+  .marca-sub{letter-spacing:.02em;gap:.5em;margin-top:.9em}
+  .marca-sub::before,.marca-sub::after{width:1em}
+  .luz{width:24%;height:3px}
+}
+@media(max-width:380px){
+  .marca-logo{width:72px}
+  .marca-nome{font-size:1.75rem}
+  .marca-sub{font-size:.48rem}
+}
+
+.marca-nome b{margin-left:-.14em}
+
+/* Chamada principal, só o texto, centralizada */
+.hero{display:block;text-align:center;padding:3rem 6% 3.5rem}
+.hero h1 br{display:none}
+.hero h1 span{display:block}
+.hero p{max-width:none;margin:1rem auto 0}

@@ -8,13 +8,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/logo-mini.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="orcamento.css">
 </head>
 <body>
   <canvas id="stars"></canvas>
 
-  <!-- HEADER -->
-  <header class="header" id="header">
-    <a href="#inicio" class="logo"><img src="img/logo-mini.png" alt="Logo Seven Cell" class="logo-img"> SEVEN <b>CELL</b></a>
+  <!-- TOPO: nome e logo no estilo da fachada -->
+  <header class="topo" id="inicio">
+    <i class="faixa faixa-e"></i><i class="faixa faixa-d"></i>
+    <i class="luz luz-1"></i><i class="luz luz-2"></i><i class="luz luz-3"></i><i class="luz luz-4"></i>
+    <div class="marca">
+      <div class="marca-logo"><img src="img/logo-grande.jpg" alt="Logo Seven Cell"></div>
+      <div class="marca-texto">
+        <p class="marca-nome"><span>SEVEN</span> <b>CELL</b></p>
+        <p class="marca-sub">Assistência Técnica de Celulares</p>
+      </div>
+    </div>
+    <span class="banner-shine"></span>
+  </header>
+
+  <!-- MENU (abaixo do banner) -->
+  <div class="header" id="header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
       <a href="#vitrine">Vitrine</a>
       <a href="#servicos">Serviços</a>
@@ -22,32 +37,16 @@
       <a href="#processo">Como funciona</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-outline">Orçamento</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-  </header>
-
-  <!-- BANNER (topo) -->
-  <section class="banner" id="inicio">
-    <a href="https://wa.me/5598984944528" target="_blank" class="banner-frame">
-      <img src="img/banner.jpg" alt="Seven Cell - Assistência Técnica de Celulares · (98) 98494-4528 · @sevencell_slz">
-      <span class="banner-shine"></span>
-    </a>
-  </section>
+    <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-outline" data-orcamento>Orçamento</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-text reveal">
       <h1>Seu celular de volta<br><span>como novo.</span></h1>
       <p>Conserto rápido, peças de qualidade e garantia real em São Luís.</p>
-      <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-primary btn-wpp"><img src="img/iconewpp-mini.png" alt=""> Falar no WhatsApp</a>
     </div>
 
-    <div class="hero-art reveal">
-      <div class="logo-hero">
-        <span class="logo-ring"></span>
-        <img src="img/logo-grande.jpg" alt="Logo Seven Cell">
-      </div>
-    </div>
     <div class="hero-ground"></div>
   </section>
   <!-- VITRINE / CARROSSEL -->
@@ -58,14 +57,14 @@
         MODELO PARA CELULAR (copie, cole aqui dentro e troque imagem, nome e preço).
         Use de preferência foto do aparelho com fundo transparente (.png) ou fundo escuro.
 
-      <figure class="sc-card produto">
+      <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 13">
         <img src="img/iphone13.png" alt="iPhone 13">
         <figcaption>
           <small>Seminovo · 128GB</small>
           <h3>iPhone 13</h3>
           <p>Bateria 90% · 3 meses de garantia</p>
           <b class="preco">R$ 2.499</b>
-          <a class="btn btn-primary" href="https://wa.me/5598984944528?text=Tenho%20interesse%20no%20iPhone%2013" target="_blank">Quero este</a>
+          <a class="btn btn-primary" href="#">Quero este</a>
         </figcaption>
       </figure>
       -->
@@ -139,6 +138,68 @@
     <img src="img/iconewpp-mini.png" alt="WhatsApp">
   </a>
 
+  <!-- ABA DE ORÇAMENTO -->
+  <dialog class="orc" id="orcamento" aria-labelledby="orcTitulo">
+    <form id="orcForm">
+      <div class="orc-topo">
+        <h2 id="orcTitulo">Seu <b>orçamento</b></h2>
+        <p>Responda e veja o valor estimado</p>
+        <button type="button" class="orc-fechar" id="orcFechar" aria-label="Fechar">×</button>
+      </div>
+      <div class="orc-corpo">
+        <fieldset>
+          <legend>Qual a marca e o modelo?</legend>
+          <div class="orc-duas">
+            <select name="marca" required aria-label="Marca"><option value="">Marca</option></select>
+            <input type="text" name="modelo" required placeholder="Modelo (ex.: Galaxy A15)" aria-label="Modelo" maxlength="60">
+          </div>
+        </fieldset>
+        <details class="orc-aba" id="abaServicos">
+          <summary><span class="orc-tit">Qual o tipo de serviço?</span><span class="orc-res" id="resServicos"></span></summary>
+          <div class="orc-dentro">
+            <div class="orc-ops" id="orcServicos"></div>
+          </div>
+        </details>
+        <details class="orc-aba" id="abaAcessorios">
+          <summary><span class="orc-tit">Acessórios</span><span class="orc-res" id="resAcessorios"></span></summary>
+          <div class="orc-dentro">
+            <div class="orc-ops" id="orcAcessorios"></div>
+          </div>
+        </details>
+        <details class="orc-aba" id="abaAgenda">
+          <summary><span class="orc-tit">Agendar serviço</span><span class="orc-res" id="resAgenda"></span></summary>
+          <div class="orc-dentro">
+            <p class="cal-func" id="calFuncionamento"></p>
+            <div class="cal-topo">
+              <button type="button" id="calAnt" aria-label="Mês anterior">‹</button>
+              <strong id="calMes"></strong>
+              <button type="button" id="calProx" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="cal-semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+            <div class="cal-dias" id="calDias"></div>
+            <div class="cal-legenda"><span class="l-livre">Disponível</span><span class="l-fechado">Indisponível</span><span class="l-sel">Sua escolha</span></div>
+            <p class="cal-escolha" id="calEscolha" aria-live="polite"></p>
+            <div class="cal-horas" id="calHoras"></div>
+          </div>
+        </details>
+        <fieldset id="orcPagamentoCampo">
+          <legend>Qual o meio de pagamento?</legend>
+          <div class="orc-ops" id="orcPagamento"></div>
+        </fieldset>
+      </div>
+      <div class="orc-valor" aria-live="polite">
+        <ul id="orcLinhas"></ul>
+        <div class="orc-total"><span>Valor estimado</span><strong id="orcTotal"></strong></div>
+        <p class="orc-aviso">Estimativa. O valor final é confirmado após avaliar o aparelho.</p>
+        <p class="orc-erro" id="orcErro" role="alert"></p>
+        <button type="submit" class="btn btn-primary orc-enviar">Enviar pelo WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="script.js"></script>
+  <script src="precos.js"></script>
+  <script src="raios.js"></script>
+  <script src="orcamento.js"></script>
 </body>
 </html>

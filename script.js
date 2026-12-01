@@ -113,7 +113,7 @@ function restart() {
 
 document.getElementById('scPrev').onclick = () => next(-1);
 document.getElementById('scNext').onclick = () => next(1);
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(1); if (e.key === 'ArrowLeft') next(-1); });
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (e.key === 'ArrowRight') next(1); if (e.key === 'ArrowLeft') next(-1); });
 stage.addEventListener('mouseenter', () => { hover = true; restart(); });
 stage.addEventListener('mouseleave', () => { hover = false; restart(); });
 
