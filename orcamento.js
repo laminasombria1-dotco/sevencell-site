@@ -1,23 +1,35 @@
-// ===== Aba de orçamento =====
+// ===== Aba de assistência técnica (conserto + agendamento) =====
 (() => {
-  const ZAP = '5598984944528';
   const aba = document.getElementById('orcamento'), form = document.getElementById('orcForm');
   const marca = form.elements.marca, modelo = form.elements.modelo;
   const $ = id => document.getElementById(id);
   const total = $('orcTotal'), linhas = $('orcLinhas'), erro = $('orcErro');
   const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   let escolhido = null; // celular escolhido na vitrine
-  let oferta = null;    // { nome, preco } do aparelho que pode ser comprado
-  const comprar = form.elements.comprar;
-  const compra = () => oferta && comprar.checked ? oferta : null;
 
   // monta as opções a partir da tabela de preços
   Object.keys(PRECOS.marcas).forEach(m => marca.add(new Option(m, m)));
+  // a lista de modelos muda conforme a marca escolhida
+  const NAO_SEI = 'Não sei o modelo';
+  function montarModelos(escolha) {
+    modelo.length = 0;
+    if (!marca.value) {
+      const vazio = new Option('Escolha a marca', '', true, true);
+      vazio.disabled = true;
+      modelo.add(vazio);
+    } else {
+      [NAO_SEI, ...(MODELOS[marca.value] || []), 'Outro modelo'].forEach(m => modelo.add(new Option(m, m)));
+      modelo.value = [...modelo.options].some(o => o.value === escolha) ? escolha : NAO_SEI;
+    }
+    modelo.disabled = !marca.value;
+  }
+  marca.addEventListener('change', () => montarModelos());
+  montarModelos();
   const opcoes = (id, tipo, campo, lista) => $(id).innerHTML = lista.map((o, i) =>
     `<label class="orc-op"><input type="${tipo}" name="${campo}" value="${i}"><span>${o.nome}</span></label>`).join('');
   opcoes('orcServicos', 'checkbox', 'servico', PRECOS.servicos);
-  opcoes('orcAcessorios', 'checkbox', 'acessorio', PRECOS.acessorios);
-  opcoes('orcPagamento', 'radio', 'pagamento', PRECOS.pagamento);
+  $('navServicos').innerHTML = PRECOS.servicos.map((s, i) =>
+    `<a href="#" data-orcamento data-servico="${i}">${s.nome}</a>`).join('');
   const marcados = (campo, lista) => [...form.querySelectorAll(`[name=${campo}]:checked`)].map(c => lista[c.value]);
 
   // ================= CALENDÁRIO =================
@@ -85,30 +97,21 @@
   function resumos() {
     const nomes = l => l.length ? l.map(x => x.nome).join(', ') : 'Toque para escolher';
     $('resServicos').textContent = nomes(marcados('servico', PRECOS.servicos));
-    $('resAcessorios').textContent = nomes(marcados('acessorio', PRECOS.acessorios));
     $('resAgenda').textContent = dia && hora ? `${br(dia)} às ${hora}` : 'Toque para escolher';
   }
 
   // ================= LINHA DE VALORES =================
   function calcular() {
-    const servicos = marcados('servico', PRECOS.servicos), extras = marcados('acessorio', PRECOS.acessorios);
-    const p = PRECOS.pagamento[form.elements.pagamento.value];
+    const servicos = marcados('servico', PRECOS.servicos);
     const itens = [];
     let soma = 0, aCombinar = false, faltaMarca = false;
-    const somar = (nome, valor) => { itens.push([nome, reais(valor)]); soma += valor; };
-
-    const aparelho = compra();
-    if (aparelho) somar(`Aparelho: ${aparelho.nome}`, aparelho.preco);
     servicos.forEach(s => {
       if (s.valor === null) { itens.push([s.nome, 'A combinar']); aCombinar = true; }
       else if (!marca.value) faltaMarca = true;
-      else somar(s.nome, s.valor * PRECOS.marcas[marca.value]);
+      else { const v = s.valor * PRECOS.marcas[marca.value]; itens.push([s.nome, reais(v)]); soma += v; }
     });
-    extras.forEach(x => somar(x.nome, x.valor));
-    if (soma && p && p.ajuste) somar(`${p.nome} (${p.ajuste > 0 ? '+' : ''}${p.ajuste}%)`, soma * p.ajuste / 100);
-
     let texto = reais(soma);
-    if (!aparelho && !servicos.length && !extras.length) texto = 'Escolha o serviço';
+    if (!servicos.length) texto = 'Escolha o serviço';
     else if (faltaMarca) texto = 'Escolha a marca';
     else if (aCombinar) texto = soma ? `${reais(soma)} + a combinar` : 'A combinar';
 
@@ -119,26 +122,13 @@
   form.addEventListener('change', () => { erro.textContent = ''; resumos(); calcular(); });
 
   // ================= ABRIR / FECHAR =================
-  function mostrarOferta() {
-    $('orcCompra').hidden = !oferta;
-    if (oferta) $('orcCompraPreco').textContent = reais(oferta.preco);
-    else comprar.checked = false;
-  }
-  // se o cliente trocar a marca ou o modelo, o aparelho da vitrine deixa de valer
-  const largarOferta = () => { if (oferta) { oferta = null; mostrarOferta(); calcular(); } };
-  marca.addEventListener('change', largarOferta);
-  modelo.addEventListener('input', largarOferta);
   function preencher(card) {
     const m = card.dataset.marca || '';
     marca.value = m in PRECOS.marcas ? m : (m ? 'Outra' : '');
-    modelo.value = card.dataset.modelo || card.querySelector('h3')?.textContent || '';
-    const preco = Number(card.dataset.preco);
-    oferta = preco ? { nome: modelo.value, preco } : null;
-    mostrarOferta();
+    montarModelos((card.dataset.modelo || '').replace(/ \d+GB$/, ''));
   }
-  function abrir(querComprar) {
-    if (escolhido) preencher(escolhido);
-    if (querComprar) comprar.checked = true;
+  function abrir() {
+    if (escolhido && !marca.value) preencher(escolhido);
     if (dia && !horariosDe(dia).length) dia = null;
     const base = dia || new Date();
     mes = new Date(base.getFullYear(), base.getMonth(), 1);
@@ -152,18 +142,19 @@
   aba.addEventListener('click', e => { if (e.target === aba) aba.close(); }); // clique fora
 
   document.addEventListener('click', e => {
+    // tocar no celular do centro (fora do botão) só lembra o modelo
     const card = e.target.closest('.sc-card.produto');
-    if (card) {
-      // tocar no celular do centro marca como escolhido; "Quero este" já abre o orçamento
-      if (!card.classList.contains('active')) return;
-      document.querySelectorAll('.sc-card.escolhido').forEach(c => c.classList.remove('escolhido'));
-      card.classList.add('escolhido'); escolhido = card;
+    if (card && card.classList.contains('active') && !e.target.closest('.btn')) escolhido = card;
+    const botao = e.target.closest('[data-orcamento]'); // só o botão Serviços Técnicos abre esta aba
+    if (botao) {
+      e.preventDefault();
+      const i = botao.dataset.servico;
+      if (i !== undefined) form.querySelector(`[name=servico][value="${i}"]`).checked = true;
+      abrir();
     }
-    const botao = e.target.closest('[data-orcamento], .sc-card.produto .btn');
-    if (botao && !e.defaultPrevented) { e.preventDefault(); abrir(!!card); }
   });
 
-  // ================= ENVIAR PELO WHATSAPP =================
+  // ================= MANDAR PARA O CARRINHO =================
   function cobrar(texto, abaId) {
     erro.textContent = texto;
     const d = $(abaId);
@@ -172,21 +163,16 @@
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const servicos = marcados('servico', PRECOS.servicos), extras = marcados('acessorio', PRECOS.acessorios);
-    const p = PRECOS.pagamento[form.elements.pagamento.value];
-    if (!compra() && !servicos.length && !extras.length) return cobrar('Escolha um serviço ou um acessório.', 'abaServicos');
+    const servicos = marcados('servico', PRECOS.servicos);
+    if (!servicos.length) return cobrar('Escolha pelo menos um serviço.', 'abaServicos');
     if (!dia || !hora || !horariosDe(dia).includes(hora)) { desenharHorarios(); return cobrar('Escolha o dia e o horário do agendamento.', 'abaAgenda'); }
-    if (!p) return cobrar('Escolha o meio de pagamento.', 'orcPagamentoCampo');
-    const msg = [
-      'Olá! Quero agendar pelo site da Seven Cell.',
-      `Aparelho: ${marca.value} ${modelo.value.trim()}`,
-      `Comprar: ${compra() ? `${compra().nome} (${reais(compra().preco)})` : 'Não'}`,
-      `Serviços: ${servicos.map(s => s.nome).join(', ') || 'Nenhum'}`,
-      `Acessórios: ${extras.map(a => a.nome).join(', ') || 'Nenhum'}`,
-      `Agendamento: ${SEMANA[dia.getDay()]}, ${br(dia)} às ${hora}`,
-      `Pagamento: ${p.nome}`,
-      `Valor estimado: ${total.textContent}`
-    ].join('\n');
-    window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`, '_blank');
+    Carrinho.adicionar({ tipo: 'servico', marca: marca.value, modelo: modelo.value,
+      servicos: servicos.map(s => s.nome), data: chave(dia), hora });
+    form.reset(); montarModelos(); dia = null; hora = null; escolhido = null;
+    form.querySelectorAll('details').forEach(d => d.open = false);
+    aba.close();
   });
+
+  // usado pelo carrinho para conferir se o horário ainda vale
+  window.Agenda = { horariosDe };
 })();

@@ -8,7 +8,12 @@ addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 5
 // Menu mobile
 const toggle = document.getElementById('menuToggle'), nav = document.getElementById('nav');
 toggle.onclick = () => { nav.classList.toggle('open'); toggle.classList.toggle('active'); };
-nav.querySelectorAll('a').forEach(a => a.onclick = () => { nav.classList.remove('open'); toggle.classList.remove('active'); });
+const fecharMenu = () => { nav.classList.remove('open'); toggle.classList.remove('active'); };
+document.addEventListener('click', e => {
+  if (!nav.classList.contains('open') || toggle.contains(e.target)) return;
+  if (!nav.contains(e.target) || e.target.closest('a, .nav-fechar')) fecharMenu();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
 
 // Revelar ao rolar
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .15 });

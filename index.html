@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seven Cell | Assistência Técnica de Celulares</title>
+  <title>Seven Cell | Loja e Assistência Técnica de Celulares</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/logo-mini.png">
@@ -17,13 +17,13 @@
   <header class="topo" id="inicio">
     <i class="faixa faixa-e"></i><i class="faixa faixa-d"></i>
     <i class="luz luz-1"></i><i class="luz luz-2"></i><i class="luz luz-3"></i><i class="luz luz-4"></i>
-    <div class="marca">
+    <a href="#inicio" class="marca" aria-label="Voltar ao início">
       <div class="marca-logo"><img src="img/logo-grande.jpg" alt="Logo Seven Cell"></div>
       <div class="marca-texto">
         <p class="marca-nome"><span>SEVEN</span> <b>CELL</b></p>
-        <p class="marca-sub">Assistência Técnica de Celulares</p>
+        <p class="marca-sub">Loja e Assistência Técnica de Celulares</p>
       </div>
-    </div>
+    </a>
     <span class="banner-shine"></span>
   </header>
 
@@ -31,20 +31,38 @@
   <div class="header" id="header">
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav">
-      <a href="#vitrine">Vitrine</a>
-      <a href="#servicos">Serviços</a>
+      <button type="button" class="orc-fechar nav-fechar" aria-label="Fechar menu">×</button>
+      <a href="#inicio">Início</a>
+      <details class="nav-grupo">
+        <summary>Serviços</summary>
+        <div id="navServicos"></div>
+      </details>
+      <details class="nav-grupo">
+        <summary>Loja</summary>
+        <div>
+          <a href="#loja">iPhones</a>
+          <a href="#loja-acessorios">Acessórios</a>
+        </div>
+      </details>
       <a href="#diferenciais">Por que nós</a>
-      <a href="#processo">Como funciona</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-outline" data-orcamento>Orçamento</a>
+    <div class="acoes">
+      <a href="#loja" class="btn btn-outline btn-loja">Loja</a>
+      <a href="https://wa.me/5598984944528" target="_blank" class="btn btn-outline" data-orcamento>Serviços Técnicos</a>
+      <button type="button" class="btn-carrinho" id="abrirCarrinho" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2.2-8H6.2"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>
+        <b id="cartQtd" hidden>0</b>
+      </button>
+    </div>
   </div>
 
+  <main id="paginaInicio">
   <!-- HERO -->
   <section class="hero">
     <div class="hero-text reveal">
-      <h1>Seu celular de volta<br><span>como novo.</span></h1>
-      <p>Conserto rápido, peças de qualidade e garantia real em São Luís.</p>
+      <h1>Celulares de qualidade <span>e reparo com quem é da área.</span></h1>
+      <p>Do aparelho ideal ao conserto que você precisa, tudo em um só lugar em São Luís.</p>
     </div>
 
     <div class="hero-ground"></div>
@@ -132,23 +150,8 @@
   <!-- SERVIÇOS / DIFERENCIAIS -->
   <section class="features" id="servicos">
     <h2 class="section-title reveal">Vantagem <span>Seven</span></h2>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="icon">📱</div>
-        <h3>Troca de Tela</h3>
-        <p>Telas originais e premium para todas as marcas, instaladas no mesmo dia.</p>
-      </article>
-      <article class="card reveal">
-        <div class="icon">🔋</div>
-        <h3>Bateria e Conector</h3>
-        <p>Seu aparelho descarregando rápido ou sem carregar? Resolvemos.</p>
-      </article>
-      <article class="card reveal">
-        <div class="icon">⚙️</div>
-        <h3>Reparo em Placa</h3>
-        <p>Diagnóstico técnico avançado para danos por água, quedas e curtos.</p>
-      </article>
-    </div>
+    <p class="sv-dica reveal">Passe o mouse (ou toque) para saber o que cada serviço faz</p>
+    <div class="sv-grid reveal" id="svGrid"></div>
   </section>
 
   <!-- PROCESSO / CONSTELAÇÃO -->
@@ -166,6 +169,30 @@
     </div>
   </section>
 
+  </main>
+
+  <!-- ===== PÁGINA DA LOJA (endereço termina em #loja) ===== -->
+  <main id="paginaLoja" class="loja" hidden>
+    <section class="lj-secao">
+      <a href="#inicio" class="lj-voltar">‹ Voltar ao início</a>
+      <h2 class="section-title">Loja <span>iPhones</span></h2>
+      <form class="lj-busca" id="lojaBusca" role="search">
+        <input type="search" id="lojaTermo" placeholder="Pesquisar iPhone ou acessório" aria-label="Pesquisar na loja" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <span>Pesquisar</span>
+        </button>
+      </form>
+      <p class="lj-vazio" id="lojaVazio" role="status" hidden>Nada encontrado. Tente outro nome ou fale com a gente no WhatsApp.</p>
+      <div class="lj-grid" id="lojaCelulares"></div>
+      <p class="lj-nota" id="lojaNota">Especificações de fábrica do modelo. Fotos ilustrativas: confirme cor, estado e garantia com a loja.</p>
+    </section>
+    <section class="lj-secao" id="secAcessorios">
+      <h2 class="section-title">Nossos <span>Acessórios</span></h2>
+      <div class="ac-grid" id="lojaAcessorios"></div>
+    </section>
+  </main>
+
   <!-- CONTATO -->
   <footer class="footer" id="contato">
     <div class="contact-bar reveal">
@@ -173,7 +200,7 @@
       <span class="sep"></span>
       <a href="https://instagram.com/sevencell_slz" target="_blank">📸 @sevencell_slz</a>
     </div>
-    <p>© <span id="year"></span> Seven Cell — Assistência Técnica de Celulares · São Luís/MA</p>
+    <p>© <span id="year"></span> Seven Cell — Loja e Assistência Técnica de Celulares · São Luís/MA</p>
   </footer>
 
   <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
@@ -186,33 +213,22 @@
   <dialog class="orc" id="orcamento" aria-labelledby="orcTitulo">
     <form id="orcForm">
       <div class="orc-topo">
-        <h2 id="orcTitulo">Seu <b>orçamento</b></h2>
-        <p>Responda e veja o valor estimado</p>
+        <h2 id="orcTitulo">Assistência <b>Técnica</b></h2>
+        <p>Escolha o conserto e agende o dia</p>
         <button type="button" class="orc-fechar" id="orcFechar" aria-label="Fechar">×</button>
       </div>
       <div class="orc-corpo">
         <fieldset>
           <legend>Qual a marca e o modelo?</legend>
           <div class="orc-duas">
-            <select name="marca" required aria-label="Marca"><option value="">Marca</option></select>
-            <input type="text" name="modelo" required placeholder="Modelo (ex.: Galaxy A15)" aria-label="Modelo" maxlength="60">
+            <select name="marca" required aria-label="Marca"><option value="" disabled selected hidden>Marca</option></select>
+            <select name="modelo" required aria-label="Modelo" disabled><option value="" disabled selected hidden>Modelo</option></select>
           </div>
         </fieldset>
-        <label class="orc-compra" id="orcCompra" hidden>
-          <input type="checkbox" name="comprar">
-          <span>Quero comprar este aparelho</span>
-          <b id="orcCompraPreco"></b>
-        </label>
         <details class="orc-aba" id="abaServicos">
           <summary><span class="orc-tit">Qual o tipo de serviço?</span><span class="orc-res" id="resServicos"></span></summary>
           <div class="orc-dentro">
             <div class="orc-ops" id="orcServicos"></div>
-          </div>
-        </details>
-        <details class="orc-aba" id="abaAcessorios">
-          <summary><span class="orc-tit">Acessórios</span><span class="orc-res" id="resAcessorios"></span></summary>
-          <div class="orc-dentro">
-            <div class="orc-ops" id="orcAcessorios"></div>
           </div>
         </details>
         <details class="orc-aba" id="abaAgenda">
@@ -231,24 +247,51 @@
             <div class="cal-horas" id="calHoras"></div>
           </div>
         </details>
-        <fieldset id="orcPagamentoCampo">
-          <legend>Qual o meio de pagamento?</legend>
-          <div class="orc-ops" id="orcPagamento"></div>
-        </fieldset>
       </div>
       <div class="orc-valor" aria-live="polite">
         <ul id="orcLinhas"></ul>
         <div class="orc-total"><span>Valor estimado</span><strong id="orcTotal"></strong></div>
         <p class="orc-aviso">Estimativa. O valor final é confirmado após avaliar o aparelho.</p>
         <p class="orc-erro" id="orcErro" role="alert"></p>
-        <button type="submit" class="btn btn-primary orc-enviar">Enviar pelo WhatsApp</button>
+        <button type="submit" class="btn btn-primary orc-enviar">Adicionar ao carrinho</button>
       </div>
     </form>
   </dialog>
 
+  <!-- CARRINHO -->
+  <dialog class="orc" id="carrinho" aria-labelledby="cartTitulo">
+    <form id="cartForm">
+      <div class="orc-topo">
+        <h2 id="cartTitulo">Meu <b>carrinho</b></h2>
+        <p>Confira os itens e finalize</p>
+        <button type="button" class="orc-fechar" id="cartFechar" aria-label="Fechar">×</button>
+      </div>
+      <div class="orc-corpo">
+        <ul class="cart-lista" id="cartLista"></ul>
+        <fieldset id="cartPagamentoCampo">
+          <legend>Qual o meio de pagamento?</legend>
+          <div class="orc-ops" id="cartPagamento"></div>
+        </fieldset>
+      </div>
+      <div class="orc-valor" aria-live="polite">
+        <ul id="cartAjuste"></ul>
+        <div class="orc-total"><span>Total estimado</span><strong id="cartTotal"></strong></div>
+        <p class="orc-aviso">O pedido é confirmado pela loja no WhatsApp. Nada é cobrado pelo site.</p>
+        <p class="orc-erro" id="cartErro" role="alert"></p>
+        <button type="submit" class="btn btn-primary orc-enviar">Finalizar pelo WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso-cart" id="avisoCart" role="status"></div>
+
   <script src="script.js"></script>
   <script src="precos.js"></script>
   <script src="raios.js"></script>
+  <script src="modelos.js"></script>
   <script src="orcamento.js"></script>
+  <script src="servicos.js"></script>
+  <script src="carrinho.js"></script>
+  <script src="loja.js"></script>
 </body>
 </html>
