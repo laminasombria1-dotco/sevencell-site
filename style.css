@@ -111,8 +111,8 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .showcase .section-title{padding:0 6%}
 .showcase::before{content:"";position:absolute;left:50%;top:55%;width:70vw;height:60%;transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,rgba(255,31,143,.22),transparent 65%);pointer-events:none;z-index:-1}
-.sc-stage{--w:min(620px,78vw);position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;height:calc(var(--w) * .62 + 30px);perspective:1400px;transform-style:preserve-3d}
-.sc-card{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:16/10;margin:0;transform-origin:center;
+.sc-stage{--w:min(310px,70vw);position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;height:calc(var(--w) * 1.45 + 30px);perspective:1400px;transform-style:preserve-3d}
+.sc-card{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:1/1.45;margin:0;transform-origin:center;
   translate:-50% 0;border-radius:20px;overflow:hidden;cursor:pointer;background:#120a10;
   border:1px solid rgba(255,31,143,.25);
   transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s,box-shadow .5s,border-color .5s;
@@ -146,17 +146,7 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .showcase.dragging .sc-card{transition:filter .3s,box-shadow .3s,border-color .3s}
 .sc-card img{-webkit-user-drag:none;pointer-events:none}
 
-/* Card de celular (produto) */
-.sc-card.produto{background:radial-gradient(circle at 30% 50%,rgba(255,31,143,.35),#120a10 60%);display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.sc-card.produto::after{display:none}
-.sc-card.produto img{height:88%;object-fit:contain;filter:drop-shadow(0 15px 25px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(255,31,143,.35))}
-.sc-card.produto figcaption{position:static;padding:1.2rem 1.6rem 1.2rem 0}
-.sc-card.produto .preco{display:block;font-family:'Russo One';font-size:clamp(1.2rem,2.6vw,1.8rem);color:#fff;margin:.6rem 0;text-shadow:var(--glow)}
-.sc-card.produto .btn{padding:.6rem 1.3rem;font-size:.75rem;margin-top:.4rem}
-
 @media(max-width:700px){
-  .sc-card.produto figcaption{padding:.8rem .8rem .8rem 0}
-  .sc-stage{--w:84vw}
   .sc-card figcaption{padding:1rem 1.1rem}
   .sc-card p{font-size:.8rem}
 }
@@ -186,10 +176,25 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
   animation:wppPulse 2.4s ease-out infinite}
 .wpp-float::after{animation-delay:1.2s}
 .wpp-float:hover{transform:scale(1.1) rotate(-6deg)}
-.wpp-tip{position:absolute;right:82px;top:50%;translate:0 -50%;white-space:nowrap;padding:.5rem 1rem;border-radius:30px;
-  background:rgba(5,5,7,.9);border:1px solid var(--pink);font-weight:800;font-style:italic;font-size:.85rem;
-  box-shadow:var(--glow);opacity:0;transform:translateX(10px);transition:.3s;pointer-events:none}
-.wpp-float:hover .wpp-tip{opacity:1;transform:none}
+/* balãozinho de fala que sobe acima do botão */
+.wpp-tip{position:absolute;right:0;bottom:calc(100% + 18px);width:max-content;max-width:70vw;padding:.7rem 1rem;text-align:center;
+  background:#0b0308;border:2px solid var(--pink);border-radius:18px;box-shadow:var(--glow);
+  font-weight:600;font-style:italic;font-size:.85rem;line-height:1.35;color:#fff;
+  transform-origin:calc(100% - 34px) 100%;opacity:0;animation:balao 14s ease-in-out 2s infinite}
+.wpp-tip b{display:block;color:var(--pink2);font-weight:800;text-transform:uppercase}
+/* bico do balão apontando para o ícone */
+.wpp-tip::after{content:"";position:absolute;right:26px;bottom:-9px;width:14px;height:14px;background:#0b0308;
+  border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.wpp-float:hover .wpp-tip{animation-play-state:paused}
+/* sobe, fica uns 9 segundos, some e volta */
+@keyframes balao{
+  0%{opacity:0;transform:translateY(35px) scale(.4)}
+  5%{opacity:1;transform:translateY(-6px) scale(1.05)}
+  8%,68%{opacity:1;transform:none}
+  38%{transform:translateY(-5px)}
+  74%,100%{opacity:0;transform:translateY(20px) scale(.7)}
+}
+@media(prefers-reduced-motion:reduce){.wpp-tip{animation:none;opacity:1}}
 @keyframes wppPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 
 @media(max-width:700px){
@@ -344,3 +349,26 @@ body::before{opacity:.5;-webkit-mask:none;mask:none;
 .hero h1 br{display:none}
 .hero h1 span{display:block}
 .hero p{max-width:none;margin:1rem auto 0}
+
+/* ===== Card de celular à venda ===== */
+.sc-card.produto{display:flex;flex-direction:column;background:#0b0308}
+.sc-card.produto::after{display:none}
+.sc-card.produto .foto{flex:1;min-height:0;background:#fff;padding:.5rem}
+.sc-card.produto img,.sc-card.produto.active img{display:block;width:100%;height:100%;object-fit:contain;transform:none;mix-blend-mode:multiply}
+.sc-card.produto figcaption{position:static;opacity:1;transform:none;text-align:center;padding:.7rem .8rem 1rem;
+  border-top:3px solid var(--pink);box-shadow:0 -4px 16px rgba(255,10,132,.45)}
+.sc-card.produto h3{font-size:clamp(1.05rem,4.5vw,1.35rem)}
+.sc-card.produto .preco{display:block;font-family:'Russo One';font-style:italic;font-weight:400;font-size:clamp(1.25rem,5.5vw,1.65rem);
+  color:var(--pink2);text-shadow:var(--glow);margin:.15rem 0 .5rem}
+.sc-card.produto .btn{padding:.55rem 1.6rem;font-size:.75rem}
+.selo{position:absolute;top:.8rem;right:0;z-index:2;padding:.35rem .9rem .35rem 1.3rem;background:var(--rosa3d);color:#fff;
+  font-family:'Russo One';font-style:italic;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;
+  clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
+.sc-nota{margin-top:.8rem;font-size:.72rem;color:var(--muted)}
+.sc-dots{gap:5px}
+@media(max-width:700px){
+  .sc-controls{gap:.7rem}
+  .sc-controls button{width:40px;height:40px}
+  .sc-dots span{width:6px;height:6px}
+  .sc-dots span.on{width:16px}
+}

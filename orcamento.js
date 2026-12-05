@@ -7,6 +7,9 @@
   const total = $('orcTotal'), linhas = $('orcLinhas'), erro = $('orcErro');
   const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   let escolhido = null; // celular escolhido na vitrine
+  let oferta = null;    // { nome, preco } do aparelho que pode ser comprado
+  const comprar = form.elements.comprar;
+  const compra = () => oferta && comprar.checked ? oferta : null;
 
   // monta as opções a partir da tabela de preços
   Object.keys(PRECOS.marcas).forEach(m => marca.add(new Option(m, m)));
@@ -94,6 +97,8 @@
     let soma = 0, aCombinar = false, faltaMarca = false;
     const somar = (nome, valor) => { itens.push([nome, reais(valor)]); soma += valor; };
 
+    const aparelho = compra();
+    if (aparelho) somar(`Aparelho: ${aparelho.nome}`, aparelho.preco);
     servicos.forEach(s => {
       if (s.valor === null) { itens.push([s.nome, 'A combinar']); aCombinar = true; }
       else if (!marca.value) faltaMarca = true;
@@ -103,7 +108,7 @@
     if (soma && p && p.ajuste) somar(`${p.nome} (${p.ajuste > 0 ? '+' : ''}${p.ajuste}%)`, soma * p.ajuste / 100);
 
     let texto = reais(soma);
-    if (!servicos.length && !extras.length) texto = 'Escolha o serviço';
+    if (!aparelho && !servicos.length && !extras.length) texto = 'Escolha o serviço';
     else if (faltaMarca) texto = 'Escolha a marca';
     else if (aCombinar) texto = soma ? `${reais(soma)} + a combinar` : 'A combinar';
 
@@ -114,14 +119,26 @@
   form.addEventListener('change', () => { erro.textContent = ''; resumos(); calcular(); });
 
   // ================= ABRIR / FECHAR =================
+  function mostrarOferta() {
+    $('orcCompra').hidden = !oferta;
+    if (oferta) $('orcCompraPreco').textContent = reais(oferta.preco);
+    else comprar.checked = false;
+  }
+  // se o cliente trocar a marca ou o modelo, o aparelho da vitrine deixa de valer
+  const largarOferta = () => { if (oferta) { oferta = null; mostrarOferta(); calcular(); } };
+  marca.addEventListener('change', largarOferta);
+  modelo.addEventListener('input', largarOferta);
   function preencher(card) {
     const m = card.dataset.marca || '';
     marca.value = m in PRECOS.marcas ? m : (m ? 'Outra' : '');
     modelo.value = card.dataset.modelo || card.querySelector('h3')?.textContent || '';
+    const preco = Number(card.dataset.preco);
+    oferta = preco ? { nome: modelo.value, preco } : null;
+    mostrarOferta();
   }
-  function abrir(card) {
-    if (card) escolhido = card;
+  function abrir(querComprar) {
     if (escolhido) preencher(escolhido);
+    if (querComprar) comprar.checked = true;
     if (dia && !horariosDe(dia).length) dia = null;
     const base = dia || new Date();
     mes = new Date(base.getFullYear(), base.getMonth(), 1);
@@ -143,7 +160,7 @@
       card.classList.add('escolhido'); escolhido = card;
     }
     const botao = e.target.closest('[data-orcamento], .sc-card.produto .btn');
-    if (botao && !e.defaultPrevented) { e.preventDefault(); abrir(); }
+    if (botao && !e.defaultPrevented) { e.preventDefault(); abrir(!!card); }
   });
 
   // ================= ENVIAR PELO WHATSAPP =================
@@ -157,12 +174,13 @@
     e.preventDefault();
     const servicos = marcados('servico', PRECOS.servicos), extras = marcados('acessorio', PRECOS.acessorios);
     const p = PRECOS.pagamento[form.elements.pagamento.value];
-    if (!servicos.length && !extras.length) return cobrar('Escolha um serviço ou um acessório.', 'abaServicos');
+    if (!compra() && !servicos.length && !extras.length) return cobrar('Escolha um serviço ou um acessório.', 'abaServicos');
     if (!dia || !hora || !horariosDe(dia).includes(hora)) { desenharHorarios(); return cobrar('Escolha o dia e o horário do agendamento.', 'abaAgenda'); }
     if (!p) return cobrar('Escolha o meio de pagamento.', 'orcPagamentoCampo');
     const msg = [
       'Olá! Quero agendar pelo site da Seven Cell.',
       `Aparelho: ${marca.value} ${modelo.value.trim()}`,
+      `Comprar: ${compra() ? `${compra().nome} (${reais(compra().preco)})` : 'Não'}`,
       `Serviços: ${servicos.map(s => s.nome).join(', ') || 'Nenhum'}`,
       `Acessórios: ${extras.map(a => a.nome).join(', ') || 'Nenhum'}`,
       `Agendamento: ${SEMANA[dia.getDay()]}, ${br(dia)} às ${hora}`,

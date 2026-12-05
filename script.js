@@ -79,7 +79,7 @@ cards.forEach((c, i) => {
   c.querySelectorAll('img').forEach(im => im.draggable = false);
 });
 
-const gap = () => cards[0].offsetWidth * (innerWidth < 700 ? .55 : .62);
+const gap = () => cards[0].offsetWidth * (innerWidth < 700 ? .72 : .86);
 const idx = () => ((Math.round(pos) % n) + n) % n;
 
 function render() {

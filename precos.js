@@ -46,7 +46,7 @@ const PRECOS = {
     { nome: 'Pix',                ajuste: 0 },
     { nome: 'Dinheiro',           ajuste: 0 },
     { nome: 'Cartão de débito',   ajuste: 0 },
-    { nome: 'Cartão de crédito',  ajuste: 5 }
+    { nome: 'Cartão de crédito',  ajuste: 0 }
   ]
 };
 
