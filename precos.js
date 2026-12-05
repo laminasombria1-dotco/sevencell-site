@@ -44,8 +44,6 @@ const PRECOS = {
   // ajuste em %: negativo = desconto, positivo = acréscimo
   pagamento: [
     { nome: 'Pix',                ajuste: 0 },
-    { nome: 'Dinheiro',           ajuste: 0 },
-    { nome: 'Cartão de débito',   ajuste: 0 },
     { nome: 'Cartão de crédito',  ajuste: 0 }
   ]
 };
