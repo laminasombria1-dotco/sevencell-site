@@ -27,13 +27,15 @@
 
   // ---- preço de cada item, sempre pela tabela atual do site ----
   const precoCelular = modelo => {
-    const card = [...document.querySelectorAll('.sc-card.produto')].find(c => c.dataset.modelo === modelo);
-    return card ? Number(card.dataset.preco) : null;
+    const card = [...document.querySelectorAll('.sc-card.produto')].find(c => modelo === c.dataset.modelo || modelo.startsWith(c.dataset.modelo + ' '));
+    return card ? Number(card.dataset.preco) : PRODUTOS.find(p => p.nome === modelo)?.preco ?? null;
   };
   function detalhar(item) {
     if (item.tipo === 'celular') {
       const v = precoCelular(item.nome);
-      return v === null ? null : { titulo: item.nome, sub: 'Aparelho', valor: v };
+      // pela vitrine da página inicial o iPhone vai sem cor: a loja confirma
+      const semCor = /^iPhone .+GB$/.test(item.nome);
+      return v === null ? null : { titulo: item.nome, sub: semCor ? 'Aparelho · cor a confirmar' : 'Aparelho', valor: v };
     }
     if (item.tipo === 'acessorio') {
       const a = PRECOS.acessorios.find(x => x.nome === item.nome);
@@ -162,6 +164,7 @@
       const valor = d.aCombinar && !d.valor ? 'a combinar' : reais(d.valor) + (d.aCombinar ? ' + a combinar' : '');
       msg.push(`• ${i.qtd ? i.qtd + 'x ' : ''}${d.titulo} (${valor})`);
       if (i.tipo === 'servico') msg.push(`  ${d.sub}`);
+      else if (d.sub.includes('cor a confirmar')) msg.push('  Cor a confirmar');
     });
     msg.push('');
     if (soProdutos()) msg.push(querEntrega()

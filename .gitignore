@@ -5,3 +5,14 @@ img/Gemini_Generated_Image_vm6tc6vm6tc6vm6t (1).jpg
 img/logo.jpg
 img/iconewpp.jpg
 img/*.avif
+
+# anotações da loja: não publicar
+PENDENCIAS.txt
+FOTOS.txt
+# fotos originais pesadas (o site usa as versões leves em img/)
+img/IPHONE modelos/
+# pasta de referência do dono, não vai para o site
+imagens de referencia/
+img/SAMSUNG modelos/
+img/MOTOROLA modelos/
+img/URANYX modelos/

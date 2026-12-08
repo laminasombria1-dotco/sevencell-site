@@ -23,36 +23,68 @@
   const $ = id => document.getElementById(id);
   const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-  // ---- iPhones: nome, preço, foto e selo vêm da vitrine da página inicial ----
-  $('lojaCelulares').innerHTML = [...document.querySelectorAll('.sc-card.produto')].map(c => {
+  // ---- iPhones: um card por cor. Preço e selo vêm da vitrine; cores e bateria, de produtos.js ----
+  const arquivo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
+  $('lojaCelulares').innerHTML = [...document.querySelectorAll('.sc-card.produto')].flatMap(c => {
     const modelo = c.dataset.modelo, [, serie, gb] = modelo.match(/^iPhone (.+) (\d+)GB$/) || [];
-    const s = SPECS[serie], selo = c.querySelector('.selo'), foto = c.querySelector('img').getAttribute('src');
+    const s = SPECS[serie], selo = c.querySelector('.selo'), generica = c.querySelector('img').getAttribute('src');
     const nome = serie ? `iPhone ${serie}` : modelo;
-    return `<article class="lj-card" data-busca="${nome} ${gb}GB ${gb}">
-      ${selo ? `<span class="selo">${selo.textContent}</span>` : ''}
-      <div class="foto"><img src="${foto}" alt="${nome}" loading="lazy"></div>
+    const [bateria, cores] = IPHONES[serie] || [null, ['']];
+    return cores.map(cor => `<article class="lj-card" data-marca="Apple" data-busca="Apple ${nome} ${gb}GB ${gb} ${cor}">
+      <div class="foto poster"><img src="img/${arquivo(`${nome} ${cor}`)}.jpg" data-generica="${generica}" alt="${nome} ${cor}" loading="lazy"><em>Foto ilustrativa</em>${selo ? `<span class="selo">${selo.textContent}</span>` : ''}</div>
       <div class="lj-info">
         <h3>${nome}</h3>
         <b class="preco">${reais(Number(c.dataset.preco))}</b>
-        ${s ? `<ul>
+        <ul>
           <li><span>Memória</span>${gb} GB</li>
-          <li><span>Tela</span>${s[0]} OLED</li>
-          <li><span>Chip</span>${s[2]}</li>
+          ${cor ? `<li><span>Cor</span>${cor}</li>` : ''}
+          ${bateria ? `<li><span>Bateria</span>${bateria}%</li>` : ''}
+          <li><span>Condição</span>Vitrine</li>
         </ul>
-        <details><summary>Ver todas as especificações</summary><ul>
-          <li><span>Atualização da tela</span>${s[1]}</li>
+        ${s ? `<details><summary>Ver todas as especificações</summary><ul>
+          <li><span>Tela</span>${s[0]} OLED, ${s[1]}</li>
+          <li><span>Chip</span>${s[2]}</li>
           <li><span>Câmeras traseiras</span>${s[3]}</li>
           <li><span>Câmera frontal</span>12 MP</li>
           <li><span>Rede</span>5G</li>
           <li><span>Desbloqueio</span>Face ID</li>
           <li><span>Entrada</span>${s[4]}</li>
         </ul></details>` : ''}
-        <button type="button" class="btn btn-primary" data-celular="${modelo}">Adicionar ao carrinho</button>
+        <button type="button" class="btn btn-primary" data-celular="${modelo}${cor ? ' ' + cor : ''}">Adicionar ao carrinho</button>
       </div>
-    </article>`;
+    </article>`);
   }).join('');
+  // enquanto não houver a foto da cor, usa a foto do modelo com o aviso "ilustrativa"
+  $('lojaCelulares').querySelectorAll('img[data-generica]').forEach(img => img.addEventListener('error', () => {
+    img.parentElement.classList.add('ilustrativa');
+    img.src = img.dataset.generica;
+  }, { once: true }));
 
-  // ---- pesquisa (iPhones e acessórios) ----
+  // ---- Samsung e Motorola (lista em produtos.js) ----
+  $('lojaCelulares').insertAdjacentHTML('beforeend', PRODUTOS.map(p => `<article class="lj-card" data-marca="${p.marca}"
+      data-busca="${p.marca} ${p.modelo} ${p.ram ? p.ram + 'GB' : ''} ${p.gb}GB ${p.gb} ${p.cor}" hidden>
+    <div class="foto sem-foto"><img src="${p.foto}" alt="${p.modelo}"><span>Foto em breve</span></div>
+    <div class="lj-info">
+      <h3>${p.modelo}</h3>
+      <b class="preco">${p.preco ? reais(p.preco) : 'Consultar preço'}</b>
+      <ul>
+        <li><span>Memória</span>${p.gb} GB</li>
+        ${p.ram ? `<li><span>RAM</span>${p.ram} GB</li>` : ''}
+        <li><span>Cor</span>${p.cor}</li>
+        ${(FICHA[`${p.marca} ${p.modelo}`] || FICHA[p.marca] || []).map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join('')}
+      </ul>
+      ${p.preco ? `<button type="button" class="btn btn-primary" data-celular="${p.nome}">Adicionar ao carrinho</button>`
+        : `<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5598984944528?text=${encodeURIComponent('Olá! Qual o preço do ' + p.nome + '?')}">Consultar no WhatsApp</a>`}
+    </div>
+  </article>`).join(''));
+  // quando a foto existe na pasta img, ela aparece; se não, fica o aviso
+  $('lojaCelulares').querySelectorAll('.sem-foto img').forEach(img => {
+    // as fotos da loja são pôsteres 4:5, iguais aos dos iPhones
+    const achou = () => { img.parentElement.classList.remove('sem-foto'); img.parentElement.classList.add('poster'); };
+    if (img.complete && img.naturalWidth) achou(); else img.addEventListener('load', achou);
+  });
+
+  // ---- pesquisa (celulares e acessórios) e abas por marca ----
   const termo = $('lojaTermo');
   const simples = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const palavras = t => simples(t).split(/[^a-z0-9]+/).filter(Boolean);
@@ -61,10 +93,21 @@
     const alvo = palavras(texto);
     return buscadas.every(b => alvo.some(p => /^\d{2,}$/.test(b) ? p === b : p.startsWith(b)));
   };
+  let marcaAtual = ''; // vazio = todos
+  $('lojaAbas').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    marcaAtual = b.dataset.marca;
+    termo.value = '';
+    [...$('lojaAbas').children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    pesquisar();
+  };
   function pesquisar() {
     const buscadas = palavras(termo.value);
     const filtrar = (cards, texto) => [...cards].filter(c => !(c.hidden = !combina(texto(c), buscadas))).length;
-    const celulares = filtrar($('lojaCelulares').children, c => c.dataset.busca);
+    // sem pesquisa vale a aba escolhida; pesquisando, procura em todas as marcas
+    $('lojaAbas').classList.toggle('buscando', buscadas.length > 0);
+    const celulares = [...$('lojaCelulares').children].filter(c => !(c.hidden =
+      !(combina(c.dataset.busca, buscadas) && (buscadas.length || !marcaAtual || c.dataset.marca === marcaAtual)))).length;
     const acessorios = filtrar($('lojaAcessorios').children, c => c.querySelector('h3').textContent);
     $('lojaCelulares').hidden = $('lojaNota').hidden = !celulares;
     $('secAcessorios').hidden = !acessorios;
