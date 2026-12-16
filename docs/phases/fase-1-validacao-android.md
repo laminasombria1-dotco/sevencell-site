@@ -97,6 +97,24 @@ Antes de começar, anote: modelo do aparelho ______ · Android ______ · Chrome 
 |---|---|---|---|
 | 22 | Pedir um orçamento de serviço e voltar | WhatsApp com aparelho, serviços, dia e hora pretendidos; o carrinho não muda | |
 
+## Resultados parciais (16/12/2026)
+
+Redmi Note 10S, Android 13, Chrome 159. Roteiro automatizado pelo computador, com dados fictícios e sem enviar mensagem.
+
+| # | Resultado |
+|---|---|
+| 1 | Parcial: adicionar e somar OK; aumentar e diminuir não testado |
+| 3 | Parcial: conferido só o erro de modalidade não escolhida |
+| 11 | OK: WhatsApp abriu na conversa da loja com o texto pronto |
+| 12 | OK no trecho visível da caixa de texto (acentos, quebras, títulos) |
+| 15 | OK: frete e total "A confirmar pelo WhatsApp" |
+| 16 | Parcial: orientação presente no aviso após finalizar |
+| 18 | OK: carrinho e aviso mantidos ao reabrir o Chrome |
+| 19 | OK: nenhuma aba do wa.me sobrando |
+| 20 | OK: produtos mantidos; dados pessoais apagados |
+
+Também: nenhum erro de script e nenhuma rolagem lateral. Os demais itens são manuais.
+
 ## 5. Depois do teste
 
 Envie os números com falha, o que apareceu e os prints. A publicação (merge e push) só acontece com a sua autorização.
