@@ -1,4 +1,4 @@
-// ===== Aba de assistência técnica (conserto + agendamento) =====
+// ===== Aba de assistência técnica (conserto + horário pretendido) =====
 (() => {
   const aba = document.getElementById('orcamento'), form = document.getElementById('orcForm');
   const marca = form.elements.marca, modelo = form.elements.modelo;
@@ -77,7 +77,7 @@
     $('calHoras').innerHTML = lista.map(h =>
       `<button type="button" data-hora="${h}" class="${h === hora ? 'sel' : ''}" aria-pressed="${h === hora}">${h}</button>`).join('');
     $('calEscolha').textContent = !dia ? 'Escolha um dia claro no calendário.'
-      : `${SEMANA[dia.getDay()]}, ${br(dia)}${hora ? ' às ' + hora : ' · agora escolha o horário'}`;
+      : `${SEMANA[dia.getDay()]}, ${br(dia)}${hora ? ' às ' + hora + ' (a confirmar com a loja)' : ' · agora escolha o horário'}`;
   }
 
   $('calDias').onclick = e => {
@@ -95,6 +95,7 @@
 
   // texto que aparece em cada aba fechada
   function resumos() {
+    $('orcPronto').hidden = true; // mudou algo: a mensagem anterior não vale mais
     const nomes = l => l.length ? l.map(x => x.nome).join(', ') : 'Toque para escolher';
     $('resServicos').textContent = nomes(marcados('servico', PRECOS.servicos));
     $('resAgenda').textContent = dia && hora ? `${br(dia)} às ${hora}` : 'Toque para escolher';
@@ -154,7 +155,7 @@
     }
   });
 
-  // ================= MANDAR PARA O CARRINHO =================
+  // ================= PEDIR ORÇAMENTO PELO WHATSAPP =================
   function cobrar(texto, abaId) {
     erro.textContent = texto;
     const d = $(abaId);
@@ -165,14 +166,13 @@
     e.preventDefault();
     const servicos = marcados('servico', PRECOS.servicos);
     if (!servicos.length) return cobrar('Escolha pelo menos um serviço.', 'abaServicos');
-    if (!dia || !hora || !horariosDe(dia).includes(hora)) { desenharHorarios(); return cobrar('Escolha o dia e o horário do agendamento.', 'abaAgenda'); }
-    Carrinho.adicionar({ tipo: 'servico', marca: marca.value, modelo: modelo.value,
-      servicos: servicos.map(s => s.nome), data: chave(dia), hora });
-    form.reset(); montarModelos(); dia = null; hora = null; escolhido = null;
-    form.querySelectorAll('details').forEach(d => d.open = false);
-    aba.close();
+    if (!dia || !hora || !horariosDe(dia).includes(hora)) { desenharHorarios(); return cobrar('Escolha o dia e o horário pretendidos.', 'abaAgenda'); }
+    const endereco = Whatsapp.link(COMERCIAL.whatsapp, Whatsapp.mensagemAssistencia({
+      aparelho: modelo.value === NAO_SEI ? `${marca.value} (modelo não informado)` : `${marca.value} ${modelo.value}`,
+      servicos: servicos.map(s => s.nome), estimativa: total.textContent.replace(/\u00a0/g, ' '), data: chave(dia), hora }, COMERCIAL.loja));
+    if (!endereco) { erro.textContent = 'O WhatsApp da loja está sem número no momento. Tente mais tarde.'; return; }
+    Whatsapp.abrir(endereco);
+    $('orcLink').href = endereco; // as escolhas continuam na tela, para corrigir ou enviar de novo
+    $('orcPronto').hidden = false;
   });
-
-  // usado pelo carrinho para conferir se o horário ainda vale
-  window.Agenda = { horariosDe };
 })();

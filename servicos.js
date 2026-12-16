@@ -40,7 +40,7 @@
     const [texto, desenho] = INFO[s.nome] || ['Fale com a gente para saber mais.', CEL];
     return `<article class="sv-card" tabindex="0">
       <div class="sv-frente"><svg class="sv-arte" viewBox="0 0 64 64" aria-hidden="true">${desenho}</svg><h3>${s.nome}</h3></div>
-      <div class="sv-desc"><p>${texto}</p><a href="#" data-orcamento data-servico="${i}">Agendar ›</a></div>
+      <div class="sv-desc"><p>${texto}</p><a href="#" data-orcamento data-servico="${i}">Pedir orçamento ›</a></div>
     </article>`;
   }).join('');
 

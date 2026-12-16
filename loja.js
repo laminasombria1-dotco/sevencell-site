@@ -74,7 +74,7 @@
         ${(FICHA[`${p.marca} ${p.modelo}`] || FICHA[p.marca] || []).map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join('')}
       </ul>
       ${p.preco ? `<button type="button" class="btn btn-primary" data-celular="${p.nome}">Adicionar ao carrinho</button>`
-        : `<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5598984944528?text=${encodeURIComponent('Olá! Qual o preço do ' + p.nome + '?')}">Consultar no WhatsApp</a>`}
+        : `<a class="btn btn-primary" target="_blank" rel="noopener" href="${Whatsapp.link(COMERCIAL.whatsapp, 'Olá! Qual o preço do ' + p.nome + '?') || '#contato'}">Consultar no WhatsApp</a>`}
     </div>
   </article>`).join(''));
   // quando a foto existe na pasta img, ela aparece; se não, fica o aviso

@@ -39,13 +39,7 @@ const PRECOS = {
   marcas: {
     'Apple': 1.8, 'Samsung': 1.2, 'Motorola': 1, 'Xiaomi': 1,
     'Realme': 1, 'LG': 1, 'Asus': 1.1, 'Outra': 1
-  },
-
-  // ajuste em %: negativo = desconto, positivo = acréscimo
-  pagamento: [
-    { nome: 'Pix',                ajuste: 0 },
-    { nome: 'Cartão de crédito',  ajuste: 0 }
-  ]
+  }
 };
 
 // =====================================================================
