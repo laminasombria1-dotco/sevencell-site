@@ -18,6 +18,14 @@ python -m http.server 8000
 
 Depois abra http://localhost:8000. O GPS só funciona em `localhost` ou em endereço `https`.
 
+## Testar no celular Android
+
+```
+node tests/servidor-celular.mjs
+```
+
+Passo a passo e checklist: [validação Android](docs/phases/fase-1-validacao-android.md). Merge, push e publicação só depois desse teste e da autorização do dono.
+
 ## Rodar os testes
 
 ```
