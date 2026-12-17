@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seven Cell | Loja e Assistência Técnica de Celulares</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="img/logo-mini.png">
+  <link rel="preload" href="fontes/russo-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="orcamento.css">
 </head>
@@ -18,7 +18,7 @@
     <i class="faixa faixa-e"></i><i class="faixa faixa-d"></i>
     <i class="luz luz-1"></i><i class="luz luz-2"></i><i class="luz luz-3"></i><i class="luz luz-4"></i>
     <a href="#inicio" class="marca" aria-label="Voltar ao início">
-      <div class="marca-logo"><img src="img/logo-grande.jpg" alt="Logo Seven Cell"></div>
+      <div class="marca-logo"><img src="img/logo-topo.webp" width="420" height="420" alt="Logo Seven Cell"></div>
       <div class="marca-texto">
         <p class="marca-nome"><span>SEVEN</span> <b>CELL</b></p>
         <p class="marca-sub">Loja e Assistência Técnica de Celulares</p>
@@ -60,7 +60,7 @@
   <main id="paginaInicio">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-text reveal">
+    <div class="hero-text">
       <h1>Celulares de qualidade <span>e reparo com quem é da área.</span></h1>
       <p>Do aparelho ideal ao conserto que você precisa, tudo em um só lugar em São Luís.</p>
     </div>
@@ -78,63 +78,63 @@
         <figcaption><small>Apple · 256GB</small><h3>iPhone 16 Pro Max</h3><b class="preco">R$ 6.300,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 16 Pro 128GB" data-preco="5630">
-        <div class="foto"><img src="img/iphone-16-pro-dourado.jpg" alt="iPhone 16 Pro Dourado"></div>
+        <div class="foto"><img data-src="img/iphone-16-pro-dourado.jpg" alt="iPhone 16 Pro Dourado"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 16 Pro</h3><b class="preco">R$ 5.630,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 16 128GB" data-preco="5100">
-        <div class="foto"><img src="img/iphone-16-rosa.jpg" alt="iPhone 16 Rosa"></div>
+        <div class="foto"><img data-src="img/iphone-16-rosa.jpg" alt="iPhone 16 Rosa"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 16</h3><b class="preco">R$ 5.100,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 15 Pro Max 256GB" data-preco="5450">
-        <div class="foto"><img src="img/iphone-15-pro-max-grafite.jpg" alt="iPhone 15 Pro Max Grafite"><span class="selo">Oferta</span></div>
+        <div class="foto"><img data-src="img/iphone-15-pro-max-grafite.jpg" alt="iPhone 15 Pro Max Grafite"><span class="selo">Oferta</span></div>
         <figcaption><small>Apple · 256GB</small><h3>iPhone 15 Pro Max</h3><b class="preco">R$ 5.450,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 15 Pro 128GB" data-preco="4700">
-        <div class="foto"><img src="img/iphone-15-pro-natural.jpg" alt="iPhone 15 Pro Natural"></div>
+        <div class="foto"><img data-src="img/iphone-15-pro-natural.jpg" alt="iPhone 15 Pro Natural"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 15 Pro</h3><b class="preco">R$ 4.700,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 15 Plus 128GB" data-preco="4050">
-        <div class="foto"><img src="img/iphone-15-plus-azul.jpg" alt="iPhone 15 Plus Azul"></div>
+        <div class="foto"><img data-src="img/iphone-15-plus-azul.jpg" alt="iPhone 15 Plus Azul"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 15 Plus</h3><b class="preco">R$ 4.050,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 15 128GB" data-preco="3900">
-        <div class="foto"><img src="img/iphone-15-rosa.jpg" alt="iPhone 15 Rosa"><span class="selo">Oferta</span></div>
+        <div class="foto"><img data-src="img/iphone-15-rosa.jpg" alt="iPhone 15 Rosa"><span class="selo">Oferta</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 15</h3><b class="preco">R$ 3.900,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 14 Pro Max 128GB" data-preco="3550">
-        <div class="foto"><img src="img/iphone-14-pro-max-branco.jpg" alt="iPhone 14 Pro Max Branco"><span class="selo">Destaque</span></div>
+        <div class="foto"><img data-src="img/iphone-14-pro-max-branco.jpg" alt="iPhone 14 Pro Max Branco"><span class="selo">Destaque</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 14 Pro Max</h3><b class="preco">R$ 3.550,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 14 Pro 128GB" data-preco="3050">
-        <div class="foto"><img src="img/iphone-14-pro-preto.jpg" alt="iPhone 14 Pro Preto"></div>
+        <div class="foto"><img data-src="img/iphone-14-pro-preto.jpg" alt="iPhone 14 Pro Preto"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 14 Pro</h3><b class="preco">R$ 3.050,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 14 128GB" data-preco="2400">
-        <div class="foto"><img src="img/iphone-14-branco.jpg" alt="iPhone 14 Branco"><span class="selo">Oferta</span></div>
+        <div class="foto"><img data-src="img/iphone-14-branco.jpg" alt="iPhone 14 Branco"><span class="selo">Oferta</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 14</h3><b class="preco">R$ 2.400,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 13 Pro Max 128GB" data-preco="3150">
-        <div class="foto"><img src="img/iphone-13-pro-max-grafite.jpg" alt="iPhone 13 Pro Max Grafite"></div>
+        <div class="foto"><img data-src="img/iphone-13-pro-max-grafite.jpg" alt="iPhone 13 Pro Max Grafite"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 13 Pro Max</h3><b class="preco">R$ 3.150,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 13 Pro 128GB" data-preco="2800">
-        <div class="foto"><img src="img/iphone-13-pro-azul.jpg" alt="iPhone 13 Pro Azul"></div>
+        <div class="foto"><img data-src="img/iphone-13-pro-azul.jpg" alt="iPhone 13 Pro Azul"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 13 Pro</h3><b class="preco">R$ 2.800,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 13 128GB" data-preco="2900">
-        <div class="foto"><img src="img/iphone-13-branco.jpg" alt="iPhone 13 Branco"><span class="selo">Imperdível</span></div>
+        <div class="foto"><img data-src="img/iphone-13-branco.jpg" alt="iPhone 13 Branco"><span class="selo">Imperdível</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 13</h3><b class="preco">R$ 2.900,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 12 Pro Max 128GB" data-preco="2450">
-        <div class="foto"><img src="img/iphone-12-pro-max-grafite.jpg" alt="iPhone 12 Pro Max Grafite"><span class="selo">Oferta</span></div>
+        <div class="foto"><img data-src="img/iphone-12-pro-max-grafite.jpg" alt="iPhone 12 Pro Max Grafite"><span class="selo">Oferta</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 12 Pro Max</h3><b class="preco">R$ 2.450,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 12 Pro 128GB" data-preco="2149">
-        <div class="foto"><img src="img/iphone-12-pro-grafite.jpg" alt="iPhone 12 Pro Grafite"></div>
+        <div class="foto"><img data-src="img/iphone-12-pro-grafite.jpg" alt="iPhone 12 Pro Grafite"></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 12 Pro</h3><b class="preco">R$ 2.149,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
       <figure class="sc-card produto" data-marca="Apple" data-modelo="iPhone 12 128GB" data-preco="1800">
-        <div class="foto"><img src="img/iphone-12-azul.jpg" alt="iPhone 12 Azul"><span class="selo">Imperdível</span></div>
+        <div class="foto"><img data-src="img/iphone-12-azul.jpg" alt="iPhone 12 Azul"><span class="selo">Imperdível</span></div>
         <figcaption><small>Apple · 128GB</small><h3>iPhone 12</h3><b class="preco">R$ 1.800,00</b><a class="btn btn-primary" href="#">Quero este</a></figcaption>
       </figure>
     </div>
@@ -203,7 +203,7 @@
   <!-- CONTATO -->
   <footer class="footer" id="contato">
     <div class="contact-bar reveal">
-      <a href="https://wa.me/5598984944528" target="_blank" class="wpp-link"><img src="img/iconewpp-mini.png" alt="WhatsApp"> <span data-zap-numero>(98) 98494-4528</span></a>
+      <a href="https://wa.me/5598984944528" target="_blank" class="wpp-link"><img src="img/whatsapp.webp" width="192" height="192" alt="WhatsApp"> <span data-zap-numero>(98) 98494-4528</span></a>
       <span class="sep"></span>
       <a href="https://instagram.com/sevencell_slz" target="_blank">📸 @sevencell_slz</a>
     </div>
@@ -213,7 +213,7 @@
   <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
   <a href="https://wa.me/5598984944528?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Seven%20Cell!" target="_blank" class="wpp-float" aria-label="Falar no WhatsApp">
     <span class="wpp-tip">Ficou com alguma dúvida?<b>Chama no WhatsApp!</b></span>
-    <img src="img/iconewpp-mini.png" alt="WhatsApp">
+    <img src="img/whatsapp.webp" width="192" height="192" alt="WhatsApp">
   </a>
 
   <!-- ABA DE ORÇAMENTO -->
@@ -415,6 +415,7 @@
   <div class="aviso-cart" id="avisoCart" role="status"></div>
 
   <script src="script.js"></script>
+  <script src="flutuante.js"></script>
   <script src="config.js"></script>
   <script src="pedido.js"></script>
   <script src="whatsapp.js"></script>

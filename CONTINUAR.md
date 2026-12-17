@@ -2,11 +2,12 @@
 
 Atualizado em 16/12/2026.
 
-- **Fase 1 (pedido pelo WhatsApp):** pronta na branch `fase-1-checkout-whatsapp`. Não publicada.
+- **Fase 1 (pedido pelo WhatsApp):** pronta na branch `fase-1-checkout-whatsapp`. Não publicada. O proprietário aprovou todos os testes funcionais no Redmi Note 10S.
+- **Subfase 1.14 (desempenho e botão flutuante):** concluída e medida no Redmi. Aguarda a conferência do proprietário e a autorização para publicar.
 - **Fase 2:** não iniciada.
 - **Fase 3:** reformulação da assistência técnica. Não iniciada.
 
-Detalhes: [plano](docs/phases/fase-1-plano.md) e [relatório](docs/phases/fase-1-relatorio.md).
+Detalhes: [plano](docs/phases/fase-1-plano.md), [relatório](docs/phases/fase-1-relatorio.md) e [desempenho](docs/phases/fase-1.14-desempenho.md).
 
 ## Abrir o site no computador
 
@@ -31,9 +32,10 @@ Passo a passo e checklist: [validação Android](docs/phases/fase-1-validacao-an
 ```
 node --test tests/pedido.test.mjs
 node tests/navegador.test.mjs
+node tests/desempenho.mjs        (mede no celular; com --pc, no computador)
 ```
 
-O segundo usa o Chrome ou o Edge já instalado. Nenhum dos dois precisa de instalação.
+Os dois últimos usam o Chrome já instalado. Nenhum precisa de instalação.
 
 ## Onde mexer
 
@@ -43,6 +45,8 @@ O segundo usa o Chrome ou o Edge já instalado. Nenhum dos dois precisa de insta
 | Preços de serviços e acessórios, horários da assistência | `precos.js` |
 | Celulares e cores | `produtos.js` (preço dos iPhones: cards no `index.html`) |
 | Texto da mensagem enviada | `whatsapp.js` |
+| Tempos do balão e do botão flutuante | `flutuante.js` |
+| Quantidade e ritmo dos efeitos | `PERFIS`, em `script.js` |
 
 ## Antes de publicar
 

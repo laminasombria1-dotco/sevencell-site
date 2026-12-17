@@ -97,6 +97,10 @@ Antes de começar, anote: modelo do aparelho ______ · Android ______ · Chrome 
 |---|---|---|---|
 | 22 | Pedir um orçamento de serviço e voltar | WhatsApp com aparelho, serviços, dia e hora pretendidos; o carrinho não muda | |
 
+## Resultado final
+
+O proprietário fez e aprovou todos os testes funcionais no Redmi Note 10S. Os dois problemas relatados (lentidão e botão sobre os contatos) viraram a [subfase 1.14](fase-1.14-desempenho.md).
+
 ## Resultados parciais (16/12/2026)
 
 Redmi Note 10S, Android 13, Chrome 159. Roteiro automatizado pelo computador, com dados fictícios e sem enviar mensagem.

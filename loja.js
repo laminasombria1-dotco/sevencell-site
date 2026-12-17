@@ -27,7 +27,7 @@
   const arquivo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
   $('lojaCelulares').innerHTML = [...document.querySelectorAll('.sc-card.produto')].flatMap(c => {
     const modelo = c.dataset.modelo, [, serie, gb] = modelo.match(/^iPhone (.+) (\d+)GB$/) || [];
-    const s = SPECS[serie], selo = c.querySelector('.selo'), generica = c.querySelector('img').getAttribute('src');
+    const s = SPECS[serie], selo = c.querySelector('.selo'), foto = c.querySelector('img'), generica = foto.dataset.src || foto.getAttribute('src');
     const nome = serie ? `iPhone ${serie}` : modelo;
     const [bateria, cores] = IPHONES[serie] || [null, ['']];
     return cores.map(cor => `<article class="lj-card" data-marca="Apple" data-busca="Apple ${nome} ${gb}GB ${gb} ${cor}">
@@ -63,7 +63,7 @@
   // ---- Samsung e Motorola (lista em produtos.js) ----
   $('lojaCelulares').insertAdjacentHTML('beforeend', PRODUTOS.map(p => `<article class="lj-card" data-marca="${p.marca}"
       data-busca="${p.marca} ${p.modelo} ${p.ram ? p.ram + 'GB' : ''} ${p.gb}GB ${p.gb} ${p.cor}" hidden>
-    <div class="foto sem-foto"><img src="${p.foto}" alt="${p.modelo}"><span>Foto em breve</span></div>
+    <div class="foto sem-foto"><img src="${p.foto}" alt="${p.modelo}" loading="lazy"><span>Foto em breve</span></div>
     <div class="lj-info">
       <h3>${p.modelo}</h3>
       <b class="preco">${p.preco ? reais(p.preco) : 'Consultar preço'}</b>

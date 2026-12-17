@@ -328,6 +328,66 @@ await teste('28: regressão (vitrine, loja, busca, abas, menu)', async () => {
   await clicar('#menuToggle'); ok(await js(`document.querySelector('#nav').classList.contains('open')`), 'menu');
   igual(await js(`[...document.images].filter(i => i.complete && !i.naturalWidth && i.getClientRects().length).map(i => i.src)`), []);
 });
+// ---------- subfase 1.14: botão flutuante e desempenho ----------
+const zap = () => js(`(() => { const b = document.querySelector('.wpp-float'), s = getComputedStyle(b), r = b.getBoundingClientRect(), alvo = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  return { aparece: s.visibility === 'visible' && +s.opacity > .9, clicavel: b.contains(alvo), inerte: b.inert, balao: getComputedStyle(b.querySelector('.wpp-tip')).visibility === 'visible' }; })()`);
+const some = async quando => { const z = await zap(); ok(!z.aparece && !z.clicavel && z.inerte && !z.balao, `${quando}: devia estar oculto, veio ${JSON.stringify(z)}`); };
+const volta = async quando => { const z = await zap(); ok(z.aparece && z.clicavel && !z.inerte && !z.balao, `${quando}: devia aparecer só o botão, veio ${JSON.stringify(z)}`); };
+const rolar = async (d, ms = 350) => { for (let i = 0; i < 4; i++) { await js(`scrollBy({ top: ${d / 4}, behavior: 'instant' })`); await espera(40); } await espera(ms); };
+await teste('1.14: balão só na entrada; rolagem esconde, subida e pausa devolvem só o botão', async () => {
+  await tela(390, 844); await abrir(); ok((await zap()).aparece, 'botão na entrada');
+  await espera(2600); ok((await zap()).balao, 'balão na entrada'); await foto('zap-entrada');
+  await rolar(600); await some('rolando para baixo');
+  await espera(1200); await volta('parou 1 s');
+  await rolar(600); await some('desceu de novo'); await rolar(-200, 450); await volta('rolou para cima');
+  await espera(3000); await volta('o balão não volta');
+});
+for (const [l, a] of [[320, 640], [390, 844], [768, 1024], [1366, 768]])
+  await teste(`1.14: contatos e rodapé livres em ${l}x${a}`, async () => {
+    await tela(l, a); await abrir(); await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })`); await espera(2600);
+    await some('rodapé à vista');
+    for (const s of ['[data-zap-numero]', '.contact-bar a[href*="instagram"]', '.footer p'])
+      ok(await js(`(() => { const e = document.querySelector(${JSON.stringify(s)}), r = e.getBoundingClientRect(); return [.02, .5, .98].every(f => { const x = document.elementFromPoint(r.x + r.width * f, r.y + r.height / 2); return e.contains(x) || x.contains(e) && !x.closest('.wpp-float'); }) && r.top >= 0 && r.bottom <= innerHeight; })()`), 'coberto ou fora da tela: ' + s);
+    if (l < 400) await foto('zap-rodape-' + l);
+    await rolar(-900, 500); await volta('saiu dos contatos');
+  });
+await teste('1.14: some com carrinho, assistência, menu e campo de texto; volta ao fechar', async () => {
+  await tela(390, 844); await abrir();
+  for (const [nome, abre, fecha] of [['carrinho', '#abrirCarrinho', '#cartFechar'], ['assistência', '[data-orcamento]', '#orcFechar'], ['menu', '#menuToggle', '.nav-fechar']]) {
+    await clicar(abre); await espera(500); await some(nome + ' aberto'); await clicar(fecha); await espera(500); await volta(nome + ' fechado');
+  }
+  await abrir(true, '#loja'); await js(`document.getElementById('lojaTermo').focus({ preventScroll: true })`); await espera(1500); await some('digitando na pesquisa');
+  await js('document.activeElement.blur()'); await espera(1400); await volta('terminou de digitar');
+});
+await teste('1.14: oculto não recebe foco por Tab; visível leva à conversa da loja', async () => {
+  await abrir(); ok((await js(`document.querySelector('.wpp-float').href`)).startsWith('https://wa.me/5598984944528?text='), 'link');
+  await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); document.querySelector('.contact-bar a[href*="instagram"]').focus()`); await espera(1500);
+  for (let i = 0; i < 3; i++) { await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 }); await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    ok(!await js(`!!document.activeElement.closest('.wpp-float')`), 'foco no botão oculto'); }
+});
+await teste('1.14: efeitos param fora da tela, com janela aberta e com movimento reduzido', async () => {
+  await tela(390, 844); await abrir(); await espera(500);
+  const desenhos = async () => { await js(`window.__n = {}; for (const c of ['stars', 'constellation']) { const g = document.getElementById(c).getContext('2d'), o = CanvasRenderingContext2D.prototype.clearRect; __n[c] = 0; g.clearRect = function (...a) { __n[c]++; o.apply(this, a); }; }`); await espera(1000); return js('__n'); };
+  let n = await desenhos(); ok(n.stars > 3 && n.constellation === 0, 'topo: ' + JSON.stringify(n));
+  await js(`document.getElementById('diferenciais').scrollIntoView({ block: 'center', behavior: 'instant' })`); await espera(400);
+  n = await desenhos(); ok(n.constellation > 3, 'constelação à vista: ' + JSON.stringify(n));
+  await clicar('#abrirCarrinho'); await espera(200); n = await desenhos(); igual(n, { stars: 0, constellation: 0 }); await clicar('#cartFechar');
+  await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })`); await espera(300);
+  const card = () => js(`cards.findIndex(c => c.classList.contains('active'))`);
+  const antes = await card(); await espera(4600); igual(await card(), antes); // vitrine fora da tela não avança
+  await js(`document.getElementById('scStage').scrollIntoView({ block: 'center', behavior: 'instant' })`); await espera(5200); ok(await card() !== antes, 'vitrine à vista devia avançar');
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await abrir(); await espera(400); n = await desenhos(); igual(n, { stars: 0, constellation: 0 }); ok(await visivel('.hero h1'), 'conteúdo com movimento reduzido');
+  await cdp('Emulation.setEmulatedMedia', { features: [] });
+});
+await teste('1.14: todas as fotos da vitrine carregam ao passar e nenhuma letra vem de fora', async () => {
+  await abrir(); ok(await js(`cards.filter(c => c.querySelector('img').src).length`) < 10, 'fotos demais na entrada');
+  for (let i = 0; i < 16; i++) { await clicar('#scNext'); await espera(60); } await espera(900);
+  igual(await js(`cards.filter(c => c.querySelector('img').naturalWidth > 0).length`), 16);
+  igual(await js(`performance.getEntriesByType('resource').filter(r => !r.name.startsWith(location.origin)).map(r => r.name)`), []);
+  ok(await js(`document.fonts.check('800 16px "Exo 2"') && document.fonts.check('16px "Russo One"')`), 'letras do site');
+});
+
 await teste('27: nenhum erro de script ou arquivo do site em todos os cenários', async () => igual(problemas, []));
 
 console.log(`\n${passou} passaram, ${falhou} falharam (${path.basename(NAVEGADOR)}, ${(await cdp('Browser.getVersion', {}, undefined)).product})`);

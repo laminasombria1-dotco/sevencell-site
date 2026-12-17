@@ -4,6 +4,8 @@ Data: 16/12/2026. Branch `fase-1-checkout-whatsapp`, sem push, sem merge e sem p
 
 **Status: concluída**, com as ressalvas da seção "O que não foi testado". As subfases 1.1 a 1.13 foram executadas.
 
+**Atualização:** o proprietário aprovou todos os testes funcionais no Redmi Note 10S. A lentidão e o botão flutuante foram tratados na [subfase 1.14](fase-1.14-desempenho.md). As seções abaixo descrevem o estado ao fim da 1.13.
+
 ## Arquivos
 
 | Situação | Arquivos |

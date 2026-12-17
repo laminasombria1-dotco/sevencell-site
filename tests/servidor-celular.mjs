@@ -14,11 +14,11 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORTA = Number(process.env.PORTA) || 8080;
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
-// lista do que pode sair: a página, os .js/.css da raiz e a pasta img/
+// lista do que pode sair: a página, os .js/.css da raiz e as pastas img/ e fontes/
 const liberado = caminho => !caminho.split('/').some(p => p.startsWith('.')) && !caminho.includes('\\') &&
-  /^(index\.html|[\w-]+\.(js|css)|img\/.+)$/.test(caminho);
+  /^(index\.html|[\w-]+\.(js|css)|img\/.+|fontes\/[\w-]+\.woff2)$/.test(caminho);
 
 createServer(async (pedido, resposta) => {
   let caminho = '';

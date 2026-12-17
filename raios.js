@@ -14,7 +14,7 @@ function raiosNeon(aba) {
   document.body.appendChild(tela);
   tela.showPopover?.();
 
-  const dpr = Math.min(devicePixelRatio || 1, 2), L = innerWidth, A = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, Efeitos.nivel === 'alta' ? 2 : 1), L = innerWidth, A = innerHeight;
   tela.width = L * dpr; tela.height = A * dpr;
   const g = tela.getContext('2d');
   g.scale(dpr, dpr);
@@ -28,7 +28,7 @@ function raiosNeon(aba) {
   // pinta o raio em três camadas: brilho, cor e miolo branco
   function pintar(pontos, alfa, grossura = 1) {
     for (const [cor, larg, brilho] of [['#ff0a84', 7, 25], ['#ff6cbb', 3, 12], ['#ffffff', 1.2, 6]]) {
-      g.strokeStyle = cor; g.lineWidth = larg * grossura; g.shadowColor = '#ff0a84'; g.shadowBlur = brilho;
+      g.strokeStyle = cor; g.lineWidth = larg * grossura; g.shadowColor = '#ff0a84'; g.shadowBlur = brilho * dpr / 2;
       g.globalAlpha = alfa;
       g.beginPath(); pontos.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
     }
