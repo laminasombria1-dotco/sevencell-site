@@ -9,6 +9,10 @@ Atualizado em 16/12/2026.
 
 Detalhes: [plano](docs/phases/fase-1-plano.md), [relatório](docs/phases/fase-1-relatorio.md) e [desempenho](docs/phases/fase-1.14-desempenho.md).
 
+## Skill de desempenho
+
+Instalada em 16/12/2026: `.claude/skills/desempenho-web/SKILL.md` (comando `/desempenho-web`). As regras permanentes estão no [CLAUDE.md](CLAUDE.md). Ela reaproveita `tests/desempenho.mjs`, `tests/navegador.test.mjs` e `tests/pedido.test.mjs`, e guarda a referência da subfase 1.14 (commit `b68c727`). Se o comando não aparecer na lista, reinicie a sessão do Claude Code.
+
 ## Abrir o site no computador
 
 Na pasta do projeto:
