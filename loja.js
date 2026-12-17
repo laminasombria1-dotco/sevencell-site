@@ -27,7 +27,7 @@
   const arquivo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
   $('lojaCelulares').innerHTML = [...document.querySelectorAll('.sc-card.produto')].flatMap(c => {
     const modelo = c.dataset.modelo, [, serie, gb] = modelo.match(/^iPhone (.+) (\d+)GB$/) || [];
-    const s = SPECS[serie], selo = c.querySelector('.selo'), generica = c.querySelector('img').getAttribute('src');
+    const s = SPECS[serie], selo = c.querySelector('.selo'), foto = c.querySelector('img'), generica = foto.dataset.src || foto.getAttribute('src');
     const nome = serie ? `iPhone ${serie}` : modelo;
     const [bateria, cores] = IPHONES[serie] || [null, ['']];
     return cores.map(cor => `<article class="lj-card" data-marca="Apple" data-busca="Apple ${nome} ${gb}GB ${gb} ${cor}">
@@ -63,7 +63,7 @@
   // ---- Samsung e Motorola (lista em produtos.js) ----
   $('lojaCelulares').insertAdjacentHTML('beforeend', PRODUTOS.map(p => `<article class="lj-card" data-marca="${p.marca}"
       data-busca="${p.marca} ${p.modelo} ${p.ram ? p.ram + 'GB' : ''} ${p.gb}GB ${p.gb} ${p.cor}" hidden>
-    <div class="foto sem-foto"><img src="${p.foto}" alt="${p.modelo}"><span>Foto em breve</span></div>
+    <div class="foto sem-foto"><img src="${p.foto}" alt="${p.modelo}" loading="lazy"><span>Foto em breve</span></div>
     <div class="lj-info">
       <h3>${p.modelo}</h3>
       <b class="preco">${p.preco ? reais(p.preco) : 'Consultar preço'}</b>
@@ -74,7 +74,7 @@
         ${(FICHA[`${p.marca} ${p.modelo}`] || FICHA[p.marca] || []).map(([n, v]) => `<li><span>${n}</span>${v}</li>`).join('')}
       </ul>
       ${p.preco ? `<button type="button" class="btn btn-primary" data-celular="${p.nome}">Adicionar ao carrinho</button>`
-        : `<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/5598984944528?text=${encodeURIComponent('Olá! Qual o preço do ' + p.nome + '?')}">Consultar no WhatsApp</a>`}
+        : `<a class="btn btn-primary" target="_blank" rel="noopener" href="${Whatsapp.link(COMERCIAL.whatsapp, 'Olá! Qual o preço do ' + p.nome + '?') || '#contato'}">Consultar no WhatsApp</a>`}
     </div>
   </article>`).join(''));
   // quando a foto existe na pasta img, ela aparece; se não, fica o aviso

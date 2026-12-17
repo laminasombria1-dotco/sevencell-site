@@ -1,3 +1,7 @@
+/* letras guardadas no próprio site (licença OFL em fontes/): a página não espera por outro servidor */
+@font-face{font-family:'Russo One';font-weight:400;font-display:swap;src:url(fontes/russo-one.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:400 800;font-display:swap;src:url(fontes/exo2.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-style:italic;font-weight:800;font-display:swap;src:url(fontes/exo2-italico.woff2) format('woff2')}
 :root{
   --pink:#ff1f8f; --pink2:#ff4fb0; --dark:#050507; --card:#0e0a10;
   --text:#e9e6ee; --muted:#a99aae;
@@ -6,7 +10,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Exo 2',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:-1}
+#stars{position:fixed;inset:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
 
 /* Fundo de circuitos */
@@ -77,8 +81,8 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .footer p{color:var(--muted);font-size:.85rem}
 
 /* Animações */
-.reveal{opacity:0;transform:translateY(40px);transition:1s}
-.reveal.show{opacity:1;transform:none}
+.reveal{transition:opacity 1s,transform 1s}
+.anima .reveal:not(.show){opacity:0;transform:translateY(40px)}
 @keyframes float{50%{transform:translateY(-15px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.55}}
@@ -99,10 +103,11 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
   .sep{display:none}
 }
 
-.banner-shine{position:absolute;inset:0;pointer-events:none;
+/* a faixa inteira desliza (transform); mexer em background-position repinta o topo a cada quadro */
+.banner-shine{position:absolute;top:0;bottom:0;left:0;width:250%;pointer-events:none;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);
-  background-size:250% 100%;animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+  animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-90%)}100%{transform:translateX(30%)}}
 
 .hero{padding-top:3rem;min-height:auto}
 
@@ -115,8 +120,8 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .sc-card{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:1/1.45;margin:0;transform-origin:center;
   translate:-50% 0;border-radius:20px;overflow:hidden;cursor:pointer;background:#120a10;
   border:1px solid rgba(255,31,143,.25);
-  transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s,box-shadow .5s,border-color .5s;
-  -webkit-box-reflect:below 8px linear-gradient(transparent 75%,rgba(0,0,0,.18))}
+  /* sem -webkit-box-reflect: o recorte (clip-path) já o escondia e ele derrubava o celular para 5 quadros por segundo */
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,visibility .8s,border-color .5s}
 .sc-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 6s ease-out}
 .sc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,7,.92) 0%,rgba(5,5,7,.35) 35%,transparent 60%)}
 .sc-card figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.4rem 1.6rem;text-align:left;
@@ -124,8 +129,7 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .sc-card small{color:var(--pink);letter-spacing:2px;font-weight:600;font-size:.72rem;text-transform:uppercase}
 .sc-card h3{font-family:'Russo One';font-style:italic;font-weight:400;font-size:clamp(1.1rem,2.4vw,1.6rem);margin:.15rem 0 .25rem}
 .sc-card p{color:var(--text);opacity:.8;font-size:.9rem}
-.sc-card:not(.active){filter:brightness(.45) saturate(.7)}
-.sc-card.active{border-color:var(--pink);box-shadow:0 0 18px rgba(255,31,143,.7),0 0 60px rgba(255,31,143,.35)}
+.sc-card.active{border-color:var(--pink)}
 .sc-card.active img{transform:scale(1.08)}
 .sc-card.active figcaption{transform:none;opacity:1}
 
@@ -137,13 +141,13 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .sc-dots span{width:10px;height:10px;border-radius:50%;background:#444;cursor:pointer;transition:.3s}
 .sc-dots span.on{background:var(--pink);width:28px;border-radius:6px;box-shadow:var(--glow)}
 .sc-progress{width:min(260px,60%);height:3px;margin:1.2rem auto 0;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
-.sc-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink2),var(--pink));box-shadow:var(--glow)}
+.sc-progress span{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--pink2),var(--pink));box-shadow:var(--glow)}
 .sc-progress span.run{animation:scbar var(--t,4s) linear forwards}
 .showcase.paused .sc-progress span{animation-play-state:paused}
-@keyframes scbar{to{width:100%}}
+@keyframes scbar{to{transform:none}}
 
 .showcase.dragging .sc-stage{cursor:grabbing}
-.showcase.dragging .sc-card{transition:filter .3s,box-shadow .3s,border-color .3s}
+.showcase.dragging .sc-card{transition:border-color .3s}
 .sc-card img{-webkit-user-drag:none;pointer-events:none}
 
 @media(max-width:700px){
@@ -170,7 +174,8 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .wpp-link img{width:38px;height:38px;border-radius:50%;box-shadow:var(--glow)}
 
 .wpp-float{position:fixed;right:22px;bottom:22px;z-index:50;width:68px;height:68px;border-radius:50%;
-  display:block;box-shadow:0 0 18px rgba(255,31,143,.8),0 0 45px rgba(255,31,143,.4);transition:transform .3s}
+  display:block;box-shadow:0 0 18px rgba(255,31,143,.8),0 0 45px rgba(255,31,143,.4);transition:transform .3s,opacity .3s,visibility .3s}
+.wpp-float.oculto{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(24px) scale(.8)}
 .wpp-float img{width:100%;height:100%;border-radius:50%;border:2px solid var(--pink2);position:relative;z-index:1}
 .wpp-float::before,.wpp-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--pink);
   animation:wppPulse 2.4s ease-out infinite}
@@ -180,21 +185,14 @@ filter:drop-shadow(0 0 10px rgba(255,31,143,.6))}
 .wpp-tip{position:absolute;right:0;bottom:calc(100% + 18px);width:max-content;max-width:70vw;padding:.7rem 1rem;text-align:center;
   background:#0b0308;border:2px solid var(--pink);border-radius:18px;box-shadow:var(--glow);
   font-weight:600;font-style:italic;font-size:.85rem;line-height:1.35;color:#fff;
-  transform-origin:calc(100% - 34px) 100%;opacity:0;animation:balao 14s ease-in-out 2s infinite}
+  transform-origin:calc(100% - 34px) 100%;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(20px) scale(.7);
+  transition:opacity .4s,visibility .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+/* quem liga e desliga o balão é o flutuante.js, uma vez por visita */
+.wpp-float.com-balao .wpp-tip{opacity:1;visibility:visible;transform:none}
 .wpp-tip b{display:block;color:var(--pink2);font-weight:800;text-transform:uppercase}
 /* bico do balão apontando para o ícone */
 .wpp-tip::after{content:"";position:absolute;right:26px;bottom:-9px;width:14px;height:14px;background:#0b0308;
   border:solid var(--pink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.wpp-float:hover .wpp-tip{animation-play-state:paused}
-/* sobe, fica uns 9 segundos, some e volta */
-@keyframes balao{
-  0%{opacity:0;transform:translateY(35px) scale(.4)}
-  5%{opacity:1;transform:translateY(-6px) scale(1.05)}
-  8%,68%{opacity:1;transform:none}
-  38%{transform:translateY(-5px)}
-  74%,100%{opacity:0;transform:translateY(20px) scale(.7)}
-}
-@media(prefers-reduced-motion:reduce){.wpp-tip{animation:none;opacity:1}}
 @keyframes wppPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 
 @media(max-width:700px){
@@ -241,7 +239,7 @@ section,footer{scroll-margin-top:70px}
 .marca{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(.3rem,2vw,1.6rem);
   animation:marcaIn 1s cubic-bezier(.2,.8,.2,1) both}
 .marca-logo{width:clamp(84px,13vw,170px);aspect-ratio:1;flex:none;animation:float 4s ease-in-out infinite}
-.marca-logo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.18);mix-blend-mode:screen;
+.marca-logo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.18);
   -webkit-mask:radial-gradient(circle,#000 50%,transparent 68%);mask:radial-gradient(circle,#000 50%,transparent 68%)}
 .marca-texto{text-align:center}
 .marca-nome{font-family:'Russo One';font-style:italic;font-size:clamp(2rem,5.4vw,4.2rem);line-height:1;white-space:nowrap}
@@ -254,7 +252,7 @@ section,footer{scroll-margin-top:70px}
   font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(.55rem,1.2vw,.95rem);white-space:nowrap}
 .marca-sub::before,.marca-sub::after{content:"";width:2.4em;height:.3em;background:var(--pink);box-shadow:0 0 10px var(--pink);transform:skewX(-35deg)}
 .banner-shine{z-index:1}
-@keyframes marcaIn{from{opacity:0;transform:scale(.9)}}
+@keyframes marcaIn{from{transform:scale(.9)}}
 
 /* Menu abaixo do banner (gruda no topo ao rolar) */
 .header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
@@ -352,7 +350,10 @@ body::before{opacity:.5;-webkit-mask:none;mask:none;
 
 /* ===== Card de celular à venda ===== */
 .sc-card.produto{display:flex;flex-direction:column;background:#0b0308}
-.sc-card.produto::after{display:none}
+/* escurece os cards de trás com um véu: custa muito menos que filter:brightness */
+.sc-card.produto::after{z-index:3;background:#000;opacity:.55;pointer-events:none;transition:opacity .8s}
+.sc-card.produto.active::after{opacity:0}
+.sc-card.produto:not(.active){border-color:rgba(255,10,132,.23)}
 .sc-card.produto .foto{flex:1;min-height:0;background:#fff;padding:.5rem}
 .sc-card.produto img,.sc-card.produto.active img{display:block;width:100%;height:100%;object-fit:contain;transform:none;mix-blend-mode:multiply}
 .sc-card.produto figcaption{position:static;opacity:1;transform:none;text-align:center;padding:.7rem .8rem 1rem;
@@ -515,3 +516,26 @@ main[hidden]{display:none}
 @media(max-width:700px){.sc-card.produto figcaption small{display:none}}
 .lj-card .foto.poster img{display:block;width:100%;height:100%}
 .lj-info a.btn{display:block;width:100%;margin-top:.6rem;padding:.65rem;font-size:.75rem;color:#fff}
+/* lugar da foto reservado antes de ela chegar: a lista não pula */
+.lj-card .foto.sem-foto{height:auto;aspect-ratio:4/5;padding:0}
+
+/* ===== Economia de movimento ===== */
+/* menu desliza por transform, sem refazer o layout */
+.nav{left:0;transform:translateX(-105%);transition:transform .4s,visibility .4s}
+.nav.open{transform:none}
+/* fora da tela ou atrás de uma janela aberta, para */
+.topo.fora :is(.banner-shine,.marca-logo){animation-play-state:paused}
+.wpp-float.oculto::before,.wpp-float.oculto::after{animation:none}
+/* no celular o anel do WhatsApp pulsa 5 vezes sempre que o botão aparece e depois descansa (poupa bateria) */
+:root:not([data-qualidade=alta]) .wpp-float::before,:root:not([data-qualidade=alta]) .wpp-float::after{animation-iteration-count:5;animation-fill-mode:forwards}
+/* perfis de qualidade: script.js escreve data-qualidade no <html> */
+:root:not([data-qualidade=alta]) .orc::backdrop{backdrop-filter:none;background:rgba(0,0,0,.88)}
+[data-qualidade=baixa] .wpp-float::after,[data-qualidade=baixa] .banner-shine{display:none}
+[data-qualidade=baixa] .marca-logo{animation:none}
+[data-qualidade=baixa] .sv-arte{filter:drop-shadow(0 0 4px #ff0a84)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .banner-shine{display:none}
+  .marca,.marca-logo,.wpp-float::before,.wpp-float::after,.sc-progress span.run{animation:none}
+  .reveal,.sc-card,.sc-card.produto::after,.wpp-float,.wpp-tip,.nav{transition-duration:.01s}
+}
